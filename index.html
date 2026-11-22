@@ -489,13 +489,13 @@
           <div class="diagram models">
             <div class="box solid">
               <span class="cap">Your machine</span>
-              <strong><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a></strong>
+              <strong><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">Inkling 2 Mini</a></strong>
               <p>No account. No API key. No token bill.</p>
             </div>
             <div class="wire dashed"><span>opt in</span></div>
             <div class="box">
               <span class="cap">The cloud</span>
-              <strong>Qwen3.8-27B or Qwen3.8 Max</strong>
+              <strong>Inkling 2 Mini or Small</strong>
               <p>Use the cloud provider of your choosing.</p>
             </div>
           </div>
@@ -540,7 +540,7 @@
     <section class="section wrap" id="integrations">
       <div class="section-head">
         <h2>Integrations</h2>
-        <p>dwim runs inference locally or using a cloud provider. Locally, it downloads the model from Hugging Face on first use. In the cloud, it runs the model at Cerebras, OpenRouter, or Vercel's AI Gateway. Pick a provider with <code>/provider</code>, and then the model with <code>/model</code>.</p>
+        <p>dwim runs inference locally or using a cloud provider. Locally, it downloads the model from Hugging Face on first use. In the cloud, it runs Inkling 2 Mini at OpenRouter, and Inkling 2 Small at OpenRouter or Vercel's AI Gateway. Pick a provider with <code>/provider</code>, and then the model with <code>/model</code>. Qwen3.8-27B still runs with <code>--model qwen3.8-27b</code>, locally or at any of the three, Cerebras included.</p>
       </div>
       <div class="logos">
         <a class="logo" href="https://www.cerebras.ai/" aria-label="Cerebras">
@@ -588,7 +588,7 @@
     <nav aria-label="Footer">
       <a href="https://github.com/dwim-sh/dwim">GitHub</a>
       <a href="https://github.com/dwim-sh/dwim/blob/main/LICENSE.md">MIT licensed</a>
-      <a href="https://huggingface.co/Qwen">Model by Qwen</a>
+      <a href="https://huggingface.co/thinkingmachines">Model by Thinking Machines</a>
     </nav>
   </footer>
 
