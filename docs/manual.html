@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="docs.css" type="text/css" media="all"/>
+  <title>dwim manual</title>
+<link rel="stylesheet" href="bar.css"/><link rel="icon" href="../hero.png"/></head>
+<body>
+<header class="topbar">
+  <nav class="nav wrap" aria-label="Docs">
+    <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+    <div class="nav-links">
+      <a href="./">Guide</a>
+      <a href="manual.html" aria-current="page">Manual</a>
+      <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+    </div>
+  </nav>
+</header>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">DWIM(1)</td>
+    <td class="head-vol">User Commands</td>
+    <td class="head-rtitle">DWIM(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">dwim - a coding agent</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>dwim</b> [<i>OPTIONS</i>] [<i>PROMPT</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>dwim</b> is a coding agent that runs in your terminal. It reads
+    and edits files, runs commands, and works through a task with you in an
+    interactive shell.</p>
+<p class="Pp">With no arguments, <b>dwim</b> starts an interactive session in
+    the current directory. If <i>PROMPT</i> is given, <b>dwim</b> answers it
+    without the shell and exits: the reply goes to standard output and nothing
+    else does, while progress, the model's thinking, the commands it runs, and
+    their output go to standard error. As no one is there to answer the model,
+    it runs in auto mode: a reply with no command that does not end with
+    <b>DONE</b> on a line of its own, and the account the model gives after a
+    hundred tool calls, are answered with word to go on, with the tools on, up
+    to ten times in a turn. The model is told with the prompt to end its last
+    reply so. A reply to a prompt for which the model has run no command, as the
+    answer to a question is, ends the run as it is.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<section class="Ss">
+<h2 class="Ss" id="The_model"><a class="permalink" href="#The_model">The
+  model</a></h2>
+<dl class="Bl-tag">
+  <dt id="context"><a class="permalink" href="#context"><b>--context</b><i>
+    tokens</i></a></dt>
+  <dd>Maximum conversation length of each session, in tokens. Cannot exceed the
+      model's supported context length. Larger values reserve more memory on the
+      selected device at startup. <b>--help</b> shows the default on this
+      machine, and <b>dwim</b> says how many tokens it gives each session, and
+      how much memory the model and they take, before it loads it. By default,
+      as many as fit in the memory the device has free besides the model and 256
+      MB to spare, shared evenly among the sessions it has room for, in
+      thousands, and no fewer than 16384: a GPU's free memory as its driver
+      reports it, which for a GPU that shares the host's memory is no more than
+      the host has available; on a Mac, as much as Metal recommends the GPU use,
+      and no more than the host has available, nor than nine sixteenths of its
+      memory; and on the CPU, the host's available memory. Where the device
+      cannot tell, 16384. A reply's thought leaves the window once the reply is
+      made, as the model's chat template leaves earlier thoughts out, so that
+      the window holds the exchanges rather than the thinking behind them. The
+      conversation is compacted before it outgrows the window: when a message or
+      a command's output would take it past four fifths, the agent writes itself
+      a note of the task, what it found, what it did and what is next, starts
+      over from the system prompt, and reads back the note, your earlier
+      messages, and the most recent exchanges without their thoughts. A reply
+      that runs out of room is stopped short and goes on after a
+    compaction.</dd>
+  <dt id="device"><a class="permalink" href="#device"><b>--device</b><i>
+    device</i></a></dt>
+  <dd>Device to run the model on: <b>gpu</b> (default), through whichever API
+      opens it, CUDA before Vulkan; <b>cpu</b>; or the GPU through one API:
+      <b>cuda</b>, <b>vulkan</b>, or <b>metal</b>.</dd>
+  <dt id="model"><a class="permalink" href="#model"><b>--model</b><i>
+    model</i></a></dt>
+  <dd>Model to run, by name: <b>inkling2-mini</b> (default), which <b>medium</b>
+      also names; or <b>inkling2-small</b>, which <b>large</b> also names.
+      <b>inkling2-mini</b> runs at OpenRouter and Vercel's AI Gateway, and on
+      this machine on Metal, CUDA and Vulkan. It decodes several tokens at a
+      time with its drafter, a second file, where the model keeps what is
+      drafted. <b>inkling2-small</b> takes more memory than a machine has, and
+      runs only at OpenRouter or Vercel's AI Gateway.</dd>
+  <dt id="provider"><a class="permalink" href="#provider"><b>--provider</b><i>
+    provider</i></a></dt>
+  <dd>Where the model runs: <b>local</b>, in the dwim server on this machine,
+      <b>openrouter</b>, at OpenRouter, with the key in
+      <b>OPENROUTER_API_KEY</b>, <b>vercel</b>, at Vercel's AI Gateway, with the
+      key in <b>AI_GATEWAY_API_KEY</b>, or <b>cerebras</b>, at Cerebras, with
+      the key in <b>CEREBRAS_API_KEY</b>; where the variable is not set, the key
+      is the one kept from signing in with <b>/login</b>. Without the option,
+      the model runs on this machine where it can, and where it cannot, at
+      OpenRouter if there is a key to it, or else at Vercel's AI Gateway if
+      there is a key to that, passing over a provider that is disabled in
+      <i>config.json</i>, which the model runs at only when the option names it.
+      A session at any of the hosts loads no model, has room for 131072 tokens
+      of conversation unless <b>--context</b> says, and sends the conversation
+      there: what the agent reads of the project leaves the machine, and each
+      request is charged for.</dd>
+  <dt id="sessions"><a class="permalink" href="#sessions"><b>--sessions</b><i>
+    n</i></a></dt>
+  <dd>Most sessions the server has room for at once (default: 2). The weights
+      are shared, and each session has a sequence of its own on the device, its
+      key/value caches and recurrent states, allocated when the server starts:
+      more sessions leave each less context. A session beyond them is refused
+      until one ends.</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Thinking_and_sampling"><a class="permalink" href="#Thinking_and_sampling">Thinking
+  and sampling</a></h2>
+<dl class="Bl-tag">
+  <dt id="reasoning"><a class="permalink" href="#reasoning"><b>--reasoning-effort</b><i>
+    effort</i></a></dt>
+  <dd>How much the model reasons before it replies: <b>xhigh</b>, <b>high</b>,
+      <b>medium</b>, or <b>low</b> (default). Qwen's chat template asks for it
+      with a line at the start of the system prompt, for <b>xhigh</b> and
+      <b>low</b> only; the line for <b>high</b> is dwim's own. Inkling is told
+      it as a number. A host is asked for it with the request, and writes the
+      line itself. <b>low</b> asks for the briefest thoughts, which the thinking
+      budget cuts short the least; PrismML, for its ternary build of the model,
+      advise <b>medium</b> instead, and find that <b>low</b> thinks about as
+      long as <b>xhigh</b>.</dd>
+  <dt id="speculate"><a class="permalink" href="#speculate"><b>--speculate</b><i>
+    n</i></a></dt>
+  <dd>Tokens the model drafts ahead and verifies in one pass; 0 decodes a token
+      at a time (default: 4).</dd>
+  <dt id="temperature"><a class="permalink" href="#temperature"><b>--temperature</b><i>
+    t</i></a></dt>
+  <dd>Sample at temperature <i>t</i> instead of the one the model file
+      recommends; 0 always picks the likeliest token.</dd>
+  <dt><b>--thinking-budget</b><i> tokens</i></dt>
+  <dd>Most tokens the model may think at a time before it is made to act, or 0
+      for no limit (default: 2048). The model thinks before every reply, and
+      tends to think at length; a thought that repeats itself is ended whatever
+      the budget. A thought that runs to the budget is ended with a sentence in
+      the model's own voice, as the model's makers end one: before the model has
+      called a tool in the turn, that it will check what it recalls with one;
+      after, that it will go with what it has worked out from the results rather
+      than go over it again. A turn ends when the model replies with text alone,
+      or, after a hundred tool calls without a reply, when it is asked to say
+      what it has done and what remains. After twenty calls in a row that change
+      no file, a call's result ends with a reminder to make the change it has
+      found and check it, or to say what it still needs to find out.</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="The_session"><a class="permalink" href="#The_session">The
+  session</a></h2>
+<dl class="Bl-tag">
+  <dt id="shell"><a class="permalink" href="#shell"><b>--shell</b><i>
+    program</i></a></dt>
+  <dd>Run the model's shell commands through <i>program</i> instead of
+      <b>sh</b>, as <i>program</i> <b>-c</b> <i>command</i>: a script that runs
+      them somewhere else, such as in a container that has what the project
+      needs installed, while the model, and its reading and editing of files,
+      stay here.</dd>
+  <dt id="stats"><a class="permalink" href="#stats"><b>--stats</b></a></dt>
+  <dd>When answering a prompt given on the command line, print where the time
+      went once the reply ends: the time loading the model; the tokens read as
+      prompts, generated while thinking, and generated as the reply, with the
+      time and rate of each; the tools run; and what a provider charged, where
+      the model runs at one.</dd>
+  <dt id="thinking"><a class="permalink" href="#thinking"><b>--thinking</b></a></dt>
+  <dd>Show the model's thinking, and the files it reads, in the shell from the
+      start, as <b>Ctrl-O</b> does.</dd>
+  <dt id="transcript"><a class="permalink" href="#transcript"><b>--transcript</b><i>
+    file</i></a></dt>
+  <dd>Write the session's transcript to <i>file</i> instead of a new file under
+      <i>~/.local/state/dwim/projects/</i>. <b>/dev/null</b> keeps none.</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Instead_of_a_session"><a class="permalink" href="#Instead_of_a_session">Instead
+  of a session</a></h2>
+<dl class="Bl-tag">
+  <dt id="bench"><a class="permalink" href="#bench"><b>--bench</b></a></dt>
+  <dd>Instead of a session, time the model at several depths of context and
+      print a table of tokens a second: at each of 1k, 8k, 32k, 64k and 128k
+      tokens of context, as many of them as the context has room for, the rate
+      it reads a page of 2048 tokens, and the rate it generates 32 tokens one at
+      a time. The context is filled with text to each depth in turn, which takes
+      as long as reading that much, and a row is printed as each depth is done.
+      <b>--context</b> bounds the depths timed.</dd>
+  <dt id="download"><a class="permalink" href="#download"><b>--download</b></a></dt>
+  <dd>Download the model if it is not yet, print the path of its weights, and
+      exit. Does nothing but print the path when the model is there, so it can
+      provision a machine or a container ahead of the first session, and name
+      the weights for another program.</dd>
+  <dt id="help"><a class="permalink" href="#help"><b>--help</b></a></dt>
+  <dd>Display usage information.</dd>
+  <dt id="serve"><a class="permalink" href="#serve"><b>--serve</b></a></dt>
+  <dd>Run the server that has the model, in the foreground, until it has gone
+      ten minutes without a session. The model takes most of the memory a
+      machine has, so one process loads it, and every session is a client of
+      that process over a Unix socket: a session starts the server itself when
+      none is listening, detached, with its standard error in a log, so this is
+      for running it by hand or under a service manager. <b>--model</b>,
+      <b>--device</b>, <b>--context</b> and <b>--sessions</b> are the server's:
+      a session that asks for others than the server has gets the server
+      replaced if it has no sessions, and an error if it has. Sessions take
+      turns with the model, a reply at a time, each with its own conversation on
+      the device; a session whose turn it is not waits, and says so.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the version and exit.</dd>
+</dl>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="INTERACTIVE_SHELL"><a class="permalink" href="#INTERACTIVE_SHELL">INTERACTIVE
+  SHELL</a></h1>
+<p class="Pp">The shell reads one message at a time. Anything you type is sent
+    to the agent. While the model is busy, the line above the input box says
+    what it is doing. The line under the box names the directory the agent works
+    in. Lines starting with a slash are commands:</p>
+<dl class="Bl-tag">
+  <dt><b>/model</b></dt>
+  <dd>Open a picker of the models and under them the provider that runs them: up
+      and down move over the models, left and right change the provider, enter
+      picks, esc cancels. Picking another model, or another provider, moves the
+      conversation there. A model the provider does not run is shown, but cannot
+      be picked. Only the providers a model can run at are shown, this machine
+      first and then the others by name: one that is disabled, or has no key, or
+      this machine without the memory for a model, is left out, and
+      <b>/provider</b> is where to enable more. Picking the model the session is
+      on shows it: the device it runs on, where its weights are kept, and how
+      many tokens of conversation it has room for.</dd>
+  <dt><b>/provider</b></dt>
+  <dd>Open a list of the providers, this machine and then Cerebras, OpenRouter
+      and Vercel's AI Gateway, each with a box that is ticked unless the
+      provider is disabled, and whether a model can run there: ready, or what it
+      wants, the memory for a model on this machine or a key to a host. Up and
+      down move over them, space or enter disables one or enables it again, esc
+      closes the list. A provider that is disabled is passed over when
+      <b>dwim</b> starts, and is not shown in <b>/model</b> until it is enabled
+      again; it stays so in the sessions to come. A session that is on it when
+      it is disabled stays on it, and a session with no model yet opens at a
+      provider enabled that is ready.</dd>
+  <dt><b>/login</b></dt>
+  <dd>Open a picker of the providers to sign in to, Cerebras, OpenRouter and
+      Vercel's AI Gateway: up and down move over them, enter signs in, d signs
+      out, esc cancels. Signing in to OpenRouter opens the browser at
+      OpenRouter, which asks whether to make a key for <b>dwim</b>; where the
+      browser does not open, the address to go to is shown. Vercel's AI Gateway
+      and Cerebras make their keys in a console of their own, and signing in to
+      either is pasting a key made there. The key is kept for the sessions to
+      come. A session with no model yet opens at the provider signed in to, and
+      one that is there already opens again with the new key; one elsewhere
+      stays where it is, for <b>/model</b> to move. Signing out removes the key
+      kept; a key in the environment is not <b>dwim</b>'s to remove.</dd>
+  <dt><b>/stats</b></dt>
+  <dd>Show where the session's time has gone, as <b>--stats</b> does.</dd>
+  <dt><b>/transcript</b></dt>
+  <dd>Show where the session's transcript is.</dd>
+  <dt><b>/compact</b></dt>
+  <dd>Compact the conversation now, as happens on its own when it nears the end
+      of the context window.</dd>
+  <dt><b>/thinking-budget</b><i> tokens</i></dt>
+  <dd>Set the most tokens the model may think before it is made to act, as
+      <b>--thinking-budget</b> does, with 0 for no limit; alone, show it.</dd>
+  <dt><b>/auto</b> on | off</dt>
+  <dd>Turn auto mode on or off; alone, show which it is. In it, the model goes
+      on by itself as it does when answering a prompt given on the command line:
+      a reply that does not end with <b>DONE</b> on a line of its own, and the
+      account it gives after a hundred tool calls, are answered with word to go
+      on, up to ten times in a turn. The model is told with each message to end
+      its last reply so. A turn in which the model has made no tool call ends at
+      its reply. It is off in the shell unless turned on.</dd>
+  <dt><b>/server</b> stop | start | restart</dt>
+  <dd>Alone, show the dwim server the model runs in: its process, how many
+      sessions it has open of how many it has room for, and its log. <b>stop</b>
+      stops it, to give its memory back, and the next message starts it again;
+      <b>start</b> starts it now; <b>restart</b> stops it and starts it again,
+      from the dwim installed now. The session goes on where it was, with the
+      conversation read back into the server. A server with other sessions open
+      is not stopped.</dd>
+  <dt><b>/help</b></dt>
+  <dd>List the commands and the keys.</dd>
+</dl>
+<p class="Pp">For work of more than a step or two the model lays out a plan,
+    which the shell shows over the input box while the model works: the steps,
+    of which one is under way, and the choices the model made where the request
+    left them open. Under the step under way is what the model is doing. A step
+    that is finished goes into the conversation with what it came to, the files
+    it changed, and the command run since with whether it succeeded; a step that
+    changed files with nothing run since is marked unchecked.</p>
+<p class="Pp">A message entered while the model works changes its course: the
+    model is stopped, and gets the message with the plan as it stands, the steps
+    done kept. It changes the steps to come to fit, and goes on. A plan with
+    steps left when the model stops waits for the next message; <b>Esc</b> then
+    sets it aside.</p>
+<p class="Pp">The model thinks before it replies, and the shell hides the
+    thought unless <b>Ctrl-O</b> shows it: pressed while the model thinks, it
+    prints the thought so far and what follows, and pressed again it hides the
+    rest. The same key shows the files the model reads, of which the shell
+    otherwise prints only the line that says what was read. <b>Ctrl-C</b> or
+    <b>Esc</b> interrupts the agent while it works. <b>Ctrl-C</b> or
+    <b>Ctrl-D</b> on an empty line exits <b>dwim</b>, printing where the
+    session's transcript is, and <b>Ctrl-C</b> on a line with text clears
+  it.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt id="AGENTS.md"><a class="permalink" href="#AGENTS.md"><b>AGENTS.md</b></a></dt>
+  <dd>If present in the working directory, its contents are given to the agent
+      as project instructions.</dd>
+  <dt><i>~/.cache/huggingface/hub/models--unsloth--Inkling-2-Mini-GGUF/</i></dt>
+  <dd>The model, downloaded on first use from its repository on Hugging Face at
+      a pinned revision, and kept in the Hugging Face cache as the
+      <b>huggingface_hub</b> library and the tools built on it keep theirs, so
+      that a copy any of them downloaded is used, and the copy <b>dwim</b>
+      downloads is theirs to use. The weights, 17.6 GB, are in
+      <i>snapshots/&lt;revision&gt;/</i>, each a link to its content in
+      <i>blobs/</i>, named by its digest; a file still downloading is
+      <i>blobs/&lt;digest&gt;.incomplete</i>, and an interrupted download
+      resumes on the next run. Remove the directory to free the space;
+      <b>dwim</b> downloads the model again on the next run. The cache is in the
+      same place on every system.</dd>
+  <dt><i>~/.config/dwim/config.json</i></dt>
+  <dd>The configuration, which lists the providers disabled with
+      <b>/provider</b>, by the names <b>--provider</b> takes, as in <b>{
+      &quot;disabled_providers&quot;: [&quot;local&quot;] }</b>. A disabled
+      provider is not where the model runs unless <b>--provider</b> names it,
+      and cannot be picked in the shell. On macOS the file is in
+      <i>~/Library/Application Support/dwim/</i>.</dd>
+  <dt><i>~/.config/dwim/openrouter.key</i>, <i>vercel.key</i>,
+    <i>cerebras.key</i></dt>
+  <dd>The key to each provider kept from signing in with <b>/login</b>, readable
+      by the user alone, and removed by signing out there. On macOS they are in
+      <i>~/Library/Application Support/dwim/</i>.</dd>
+  <dt><i>~/.cache/dwim/states/</i></dt>
+  <dd>The model's state after the system prompt, saved when a prompt is first
+      read and taken up by later runs with the same model and prompt in place of
+      reading it again. The prompt changes only with the project's
+      <b>AGENTS.md</b>, since where the agent is, the files there, the branch
+      and the date go with the first message instead, and the newest four states
+      are kept. On macOS the directory is <i>~/Library/Caches/dwim/states/</i>
+      instead.</dd>
+  <dt><i>~/.local/state/dwim/projects/</i></dt>
+  <dd>A transcript of each session, unless <b>--transcript</b> names another
+      file, readable by the user alone. Transcripts are kept in a folder for
+      each working directory, named by its path with everything but letters and
+      digits made a dash, such as <i>-home-user-src-dwim/</i>, and out of the
+      agent's sight there; each is named by when the session started (in UTC)
+      and the process ID, such as <i>2026-10-01T093012-4242.jsonl</i>. It is
+      JSON Lines: a record for each thing that happens, each with its
+      <b>type</b> and the <b>time</b> in seconds since the session started.
+      <b>start</b> has the model, the directory, the context, and the system
+      prompt; <b>user</b> a message, what went ahead of it, and the tokens in
+      the context before it; <b>thought</b>, <b>text</b>, and <b>note</b> what
+      the model thought, replied, and wrote to go on from after a compaction;
+      <b>reply</b> the end of a reply, with the calls it made, whether it was
+      stopped short, the tokens it read, thought, and replied, and the tokens in
+      the context after it; <b>call</b> and <b>output</b> a tool call and what
+      it returned, with the seconds it ran; <b>compacting</b> and
+      <b>compacted</b> a compaction, with the tokens before and after; and
+      <b>error</b> and <b>interrupted</b> a turn that ended early. Each record
+      is written as it happens, and a thought, text, or note as it streams, at
+      least once a second, so a session that is killed leaves its transcript up
+      to then. Transcripts are not removed. On macOS the directory is
+      <i>~/Library/Application Support/dwim/projects/</i> instead.</dd>
+  <dt><i>$XDG_RUNTIME_DIR/dwim-&lt;uid&gt;.sock</i></dt>
+  <dd>The socket the server listens on, in the temporary directory where there
+      is no runtime directory, as on macOS. A session connects to it, and starts
+      a server when nothing answers.</dd>
+  <dt><i>~/.local/state/dwim/server.log</i></dt>
+  <dd>Where a server that a session started writes what it reports: how loading
+      went, each session opened and closed, and why it exited. On macOS the file
+      is <i>~/Library/Application Support/dwim/server.log</i> instead.</dd>
+  <dt><i>$TMPDIR/dwim-&lt;pid&gt;-&lt;n&gt;/</i></dt>
+  <dd>Where the whole output of a command that printed more than the model is
+      shown is kept, readable by the user alone, as a file per stream named by
+      the command's number, such as <i>3.stdout</i>. The result the model sees
+      names the file. The directory is removed when <b>dwim</b> exits, and any
+      left by an earlier <b>dwim</b> that is no longer running are removed by
+      the next one to start.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="OPENROUTER_API_KEY"><a class="permalink" href="#OPENROUTER_API_KEY"><b>OPENROUTER_API_KEY</b></a></dt>
+  <dd>The key to OpenRouter, for a model that runs there, used instead of the
+      one kept from signing in with <b>/login</b>.</dd>
+  <dt id="AI_GATEWAY_API_KEY"><a class="permalink" href="#AI_GATEWAY_API_KEY"><b>AI_GATEWAY_API_KEY</b></a></dt>
+  <dd>The key to Vercel's AI Gateway, for a model that runs there, used instead
+      of the one kept from signing in. The Vercel dashboard makes one.</dd>
+  <dt id="CEREBRAS_API_KEY"><a class="permalink" href="#CEREBRAS_API_KEY"><b>CEREBRAS_API_KEY</b></a></dt>
+  <dd>The key to Cerebras, for a model that runs there, used instead of the one
+      kept from signing in. The Cerebras cloud console makes one. Its free tier
+      has room for 65536 tokens of conversation, which <b>--context</b>
+    says.</dd>
+  <dt id="HF_HUB_CACHE"><a class="permalink" href="#HF_HUB_CACHE"><b>HF_HUB_CACHE</b></a></dt>
+  <dd>Where the Hugging Face cache is, instead of
+      <i>~/.cache/huggingface/hub</i>.</dd>
+  <dt id="HF_HOME"><a class="permalink" href="#HF_HOME"><b>HF_HOME</b></a></dt>
+  <dd>Where Hugging Face keeps its files, instead of
+      <i>~/.cache/huggingface</i>; the cache is <i>hub</i> under it unless
+      <b>HF_HUB_CACHE</b> says otherwise.</dd>
+  <dt id="HF_HUB_OFFLINE"><a class="permalink" href="#HF_HUB_OFFLINE"><b>HF_HUB_OFFLINE</b></a></dt>
+  <dd>If set to 1, never download: a model that is not in the cache is an error
+      that says so.</dd>
+  <dt id="HF_ENDPOINT"><a class="permalink" href="#HF_ENDPOINT"><b>HF_ENDPOINT</b></a></dt>
+  <dd>The server to download from, instead of <i>https://huggingface.co</i>,
+      such as a mirror.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<dl class="Bl-tag">
+  <dt><b>0</b></dt>
+  <dd>Success.</dd>
+  <dt><b>1</b></dt>
+  <dd>An error occurred.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>claude</b>(1), <b>codex</b>(1), <b>opencode</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-23</td>
+    <td class="foot-os">dwim 0.4.1</td>
+  </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* The docs bar, and the colors and fonts of the home page, shared by the
+   guide and the manual. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  color-scheme: dark;
+  --bg: #08090a;
+  --card: #0f1011;
+  --line: #1b1c1e;
+  --line-2: #292b2e;
+  --fg: #f7f8f8;
+  --muted: #8a8f98;
+  --dim: #62666d;
+  --accent-ink: #3ec98a;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --card: #fafafa;
+    --line: #ebebeb;
+    --line-2: #dcdcdc;
+    --fg: #0a0a0a;
+    --muted: #5c5f66;
+    --dim: #8b8e94;
+    --accent-ink: #14804f;
+  }
+}
+
+.topbar { border-bottom: 1px solid var(--line); background: var(--bg); font: 16px/1.5 var(--sans); }
+.topbar .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.75rem; }
+.topbar .brand {
+  display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
+  color: var(--fg); font-weight: 600; font-size: 1.1rem; text-decoration: none;
+}
+.topbar .brand img { width: 28px; height: 28px; }
+.topbar .brand span { color: var(--muted); font-weight: 500; }
+.topbar .nav-links { display: flex; gap: 1.4rem; font-size: 0.95rem; }
+.topbar .nav-links a { color: var(--muted); text-decoration: none; }
+.topbar .nav-links a:hover, .topbar .nav-links a[aria-current] { color: var(--fg); }
+@media (max-width: 520px) {
+  .topbar .nav-links { gap: 1rem; font-size: 0.9rem; }
+  .topbar .brand span, .topbar .nav-links .gh { display: none; }
+}
