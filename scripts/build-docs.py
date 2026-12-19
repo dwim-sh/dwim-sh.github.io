@@ -7,6 +7,7 @@ links to the pages before and after around it, and writes docs/<page>.html.
 The pages and their order are in NAV.
 """
 
+import hashlib
 import html
 import pathlib
 import re
@@ -51,6 +52,12 @@ NAV = [
 ]
 
 PAGES = [(group, *page) for group, pages in NAV for page in pages]
+
+
+def stamp(name):
+    """The start of the digest of a stylesheet, which its link ends in, so
+    that a browser holding an older copy of it asks for the new one."""
+    return hashlib.sha256((OUT / name).read_bytes()).hexdigest()[:8]
 
 
 def href(slug):
@@ -109,8 +116,8 @@ def build(at):
   <meta name="description" content="{html.escape(about, quote=True)}">
   <link rel="icon" href="../hero.png">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="bar.css">
-  <link rel="stylesheet" href="docs.css">
+  <link rel="stylesheet" href="bar.css?{stamp("bar.css")}">
+  <link rel="stylesheet" href="docs.css?{stamp("docs.css")}">
 </head>
 <body>
   <header class="topbar">
