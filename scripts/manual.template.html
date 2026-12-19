@@ -1,3 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title$</title>
+  <link rel="icon" href="../hero.png">
+$for(css)$
+  <link rel="stylesheet" href="$css$" />
+$endfor$
+</head>
+<body>
 <header class="topbar">
   <nav class="nav wrap" aria-label="Docs">
     <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
@@ -8,3 +20,10 @@
     </div>
   </nav>
 </header>
+<div class="wrap">
+<main class="prose manual">
+$body$
+</main>
+</div>
+</body>
+</html>
