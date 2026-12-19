@@ -17,7 +17,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/asciinema-player.css">
   <style>
     :root {
       color-scheme: dark;
@@ -183,7 +182,7 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .availability { margin: 1rem 0 0; color: var(--dim); font-size: 0.85rem; }
 
-    /* Demo: the recording plays as text, so it is sharp at any size. */
+    /* Demo: the recording is a video that draws its own window bar. */
     .demo { margin: 3.5rem auto 0; max-width: 56rem; }
     .demo .stage { position: relative; }
     .demo .screen {
@@ -193,38 +192,7 @@
       background: var(--term);
       box-shadow: 0 40px 120px -50px rgb(62 201 138 / 0.35), 0 30px 70px -30px var(--shade);
     }
-    .demo .bar {
-      position: relative;
-      height: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--term-bar);
-      border-bottom: 1px solid var(--term-line);
-      color: var(--term-dim);
-      font-size: 0.8rem;
-    }
-    .demo .lights { position: absolute; left: 1rem; display: flex; gap: 0.5rem; }
-    .demo .lights span { width: 0.75rem; height: 0.75rem; border-radius: 50%; }
-    .demo .lights span:nth-child(1) { background: var(--term-dot); }
-    .demo .lights span:nth-child(2) { background: var(--term-dot); }
-    .demo .lights span:nth-child(3) { background: var(--term-dot); }
-    .demo .player { padding: 0.9rem 1.2rem 0.6rem; }
-    .demo .ap-wrapper, .demo .ap-player { background: transparent; }
-    .demo .ap-terminal { padding: 0; border: 0; }
-    .asciinema-player-theme-dwim {
-      --term-color-foreground: #ecece6;
-      --term-color-background: #0a0a0b;
-      --term-color-0: #0a0a0b; --term-color-8: #8a8a83;
-      --term-color-1: #ff5f57; --term-color-9: #ff5f57;
-      --term-color-2: #3ec98a; --term-color-10: #3ec98a;
-      --term-color-3: #febc2e; --term-color-11: #febc2e;
-      --term-color-4: #7aa2f7; --term-color-12: #7aa2f7;
-      --term-color-5: #c678dd; --term-color-13: #c678dd;
-      --term-color-6: #56b6c2; --term-color-14: #56b6c2;
-      --term-color-7: #ecece6; --term-color-15: #ffffff;
-    }
-    .demo noscript img { display: block; width: 100%; height: auto; }
+    .demo video, .demo video img { display: block; width: 100%; height: auto; }
     .demo .mascot {
       position: absolute;
       right: -2.6rem;
@@ -236,11 +204,7 @@
     }
     .demo figcaption { margin: 1.2rem auto 0; max-width: 34rem; color: var(--dim); font-size: 0.88rem; text-wrap: balance; }
     @media (max-width: 1000px) { .demo .mascot { right: -0.6rem; width: 96px; height: 96px; } }
-    @media (max-width: 700px) {
-      .demo .player { padding: 0.7rem 0.5rem 0.4rem; }
-      .demo .ap-wrapper { display: flex; justify-content: center; }
-      .demo .mascot { display: none; }
-    }
+    @media (max-width: 700px) { .demo .mascot { display: none; } }
 
     /* Sections */
     .section { padding: 5.5rem 0 0; }
@@ -470,14 +434,14 @@
       <figure class="demo">
         <div class="stage">
           <div class="screen">
-            <div class="bar"><div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>~/src/penberg/dwim</div>
-            <div class="player" id="player" aria-label="A dwim session: the user types Hello!, the model thinks, and replies that it is in the dwim project and asks what to work on">
-              <noscript><img src="demo.gif" width="720" height="426" alt=""></noscript>
-            </div>
+            <video autoplay loop muted playsinline width="900" height="600" poster="poster.png" aria-label="A dwim session: the user types The tests fail. Fix slugify., the model reads the project, runs the tests and plans the fix in two steps, and replies that both tests pass now and what the bug in slugify.py was">
+              <source src="demo.mp4" type="video/mp4">
+              <img src="demo.gif" width="720" height="480" alt="A dwim session: the user types The tests fail. Fix slugify., the model reads the project, runs the tests and plans the fix in two steps, and replies that both tests pass now and what the bug in slugify.py was">
+            </video>
           </div>
           <img class="mascot" src="hero.png" alt="">
         </div>
-        <figcaption>Recorded on a MacBook Pro with an Apple M5 and 32 GB of memory, played back at the speed it ran.</figcaption>
+        <figcaption>A session with Inkling 2 Mini at OpenRouter.</figcaption>
       </figure>
     </section>
 
@@ -593,25 +557,7 @@
     </nav>
   </footer>
 
-  <script src="vendor/asciinema-player.js"></script>
   <script>
-    // Plays the recording as text, looping, with no controls. A phone gets a
-    // recording made at 46 columns, the narrowest the shell's input box fits.
-    const phone = matchMedia("(max-width: 700px)").matches;
-    AsciinemaPlayer.create(phone ? "demo/hello-phone.cast" : "demo/hello-demo.cast", document.getElementById("player"), {
-      autoPlay: true,
-      loop: true,
-      controls: false,
-      preload: true,
-      cols: phone ? 46 : 64,
-      rows: phone ? 14 : 15,
-      fit: phone ? false : "width",
-      terminalFontSize: phone ? "11px" : "small",
-      theme: "dwim",
-      terminalFontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-      terminalLineHeight: 1.2,
-    });
-
     // Copies the install command, and shows a check on the button for a moment.
     for (const install of document.querySelectorAll(".install")) {
       let timer;
