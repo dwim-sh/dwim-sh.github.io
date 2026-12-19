@@ -1,0 +1,58 @@
+      <p>In this tutorial, we will install dwim, start the model on your own machine, and ask it a question about a project. It takes a few minutes of your time, and as long as an 18 GB download takes.</p>
+      <div class="callout tip">
+        <p>We will run the model on your GPU, which needs 32 GiB of memory on a Mac, or 24 GB of VRAM on Linux. On a machine with less, follow <a href="cloud.html">Use a cloud provider</a> at the third step instead.</p>
+        <p>If you already run a model on your machines with vLLM, llama.cpp or another server, follow <a href="server.html">Use your own server</a> at the third step, and dwim uses that model with nothing to download.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <b>Install dwim</b>
+          <p>Run the install script in a terminal:</p>
+<pre><code><span class="p">$ </span>curl -fsSL https://dwim.sh/install.sh | sh</code></pre>
+          <p>Check that it is there:</p>
+<pre><code><span class="p">$ </span>dwim --version
+<span class="o">dwim 0.6.2</span></code></pre>
+          <p>If the shell does not find <code>dwim</code>, add the line the script printed to your shell's profile, and open a new terminal.</p>
+        </li>
+        <li>
+          <b>Start dwim in a project</b>
+          <p>Go to a project you know, and run <code>dwim</code>:</p>
+<pre><code><span class="p">$ </span>cd ~/src/project
+<span class="p">$ </span>dwim</code></pre>
+          <p>The first time, dwim opens on a welcome that asks where the model should run:</p>
+          <figure class="shot">
+            <img src="welcome.png" width="1800" height="1200" alt="The dwim welcome: the robot, and under it three choices on a line, This machine, Cloud and Your server. This machine is selected, and says: Use the Inkling 2 Mini model running locally on this machine, for private and offline coding. Requires an 18 GB download.">
+          </figure>
+        </li>
+        <li>
+          <b>Download the model</b>
+          <p><b>This machine</b> is selected already. Press <kbd>Enter</kbd>.</p>
+          <p>A bar shows how far the download is and how long is left. When it is done, dwim loads the model, and the welcome gives way to the shell: an input box that says <q>Ask anything</q>, with the project's directory under it.</p>
+        </li>
+        <li>
+          <b>Ask a question</b>
+          <p>Type a question about the project and press <kbd>Enter</kbd>:</p>
+<pre><code>Explain this codebase to me in one sentence.</code></pre>
+          <p>The line above the input box says what the model is doing. Notice that it reads files and runs commands on its own before it answers. Press <kbd>Ctrl-O</kbd> to see each of them, and again to fold them away.</p>
+        </li>
+        <li>
+          <b>Ask for a change</b>
+          <p>Now ask for something small that changes a file, such as:</p>
+<pre><code>Add a comment at the top of the README that says who maintains it.</code></pre>
+          <p>When the reply ends, press <kbd>Ctrl-D</kbd> on an empty line to exit, and look at what changed:</p>
+<pre><code><span class="p">$ </span>git diff</code></pre>
+        </li>
+      </ol>
+
+      <p>You have installed dwim, downloaded a model, and had it read and change a project. The next time you run <code>dwim</code>, it starts on the same model without asking.</p>
+      <div class="callout warning">
+        <p>dwim runs shell commands without asking first. Run it somewhere a bad command can do no harm, such as a container or a virtual machine, and keep the code you ask it to work on committed or backed up.</p>
+      </div>
+
+      <h2 id="next">Where to go next</h2>
+      <div class="cards">
+        <a class="card" href="local.html"><b>Run the model on your own machine</b><span>Download the weights ahead of time, or from Hugging Face.</span></a>
+        <a class="card" href="cloud.html"><b>Use a cloud provider</b><span>Run a larger model with nothing to download.</span></a>
+        <a class="card" href="server.html"><b>Use your own server</b><span>Point dwim at a vLLM or llama.cpp server.</span></a>
+        <a class="card" href="headless.html"><b>Run dwim in headless mode</b><span>Give it a prompt from a script or CI.</span></a>
+      </div>

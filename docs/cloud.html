@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/cloud.html: edit that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use a cloud provider · dwim docs</title>
+  <meta name="description" content="Run the model at OpenRouter, Vercel&#x27;s AI Gateway or Cerebras.">
+  <link rel="icon" href="../hero.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="bar.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Docs">
+      <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Docs</a>
+        <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <details class="menu wrap">
+    <summary>Guides <span>›</span> Use a cloud provider</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html" aria-current="page">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
+  <div class="docs wrap">
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html" aria-current="page">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </aside>
+
+    <main class="prose">
+      <p class="eyebrow">Guides</p>
+      <h1>Use a cloud provider</h1>
+      <p class="lede">Run the model at OpenRouter, Vercel's AI Gateway or Cerebras.</p>
+
+      <p>This guide shows you how to run the model at a cloud provider: OpenRouter, Vercel's AI Gateway or Cerebras. There is nothing to download and no GPU is needed. You need an account with the provider, and a key from it.</p>
+      <div class="callout warning">
+        <p>With the model in the cloud, what the agent reads of your project leaves your machine, and the provider charges for each request.</p>
+      </div>
+
+      <h2 id="welcome">Sign in from the welcome</h2>
+      <p>The first time you run <code>dwim</code>, it opens on a welcome that asks where the model should run.</p>
+      <figure class="shot">
+        <img src="welcome-cloud.png" width="1800" height="1200" alt="The welcome with Cloud selected. It says: Use the Inkling 2 Mini model hosted by a cloud provider. There is nothing to download. Requires an account with, followed by a list of the providers: OpenRouter, Vercel and Cerebras.">
+      </figure>
+      <ol class="steps">
+        <li>
+          <b>Select Cloud</b>
+          <p>Press <kbd>→</kbd>. The line that says what it requires ends in the provider, which is OpenRouter at first.</p>
+        </li>
+        <li>
+          <b>Pick the provider</b>
+          <p>To use another provider, press <kbd>↓</kbd> to list them, move to the one you want, and press <kbd>Enter</kbd> to select it.</p>
+        </li>
+        <li>
+          <b>Sign in</b>
+          <p>Press <kbd>Enter</kbd>, and sign in as the provider's section below says. The shell opens when you are signed in.</p>
+        </li>
+      </ol>
+
+      <h2 id="openrouter">OpenRouter</h2>
+      <p>dwim opens your browser at OpenRouter, which asks whether to make a key for dwim. Approve it there, and dwim has the key. If the browser does not open, dwim shows the address to go to.</p>
+      <p>OpenRouter runs all four <a href="models.html">models</a>.</p>
+
+      <h2 id="vercel">Vercel's AI Gateway</h2>
+      <p>Make a key in the Vercel dashboard, under AI Gateway. Paste it into dwim, where it is shown as dots, and press <kbd>Enter</kbd>.</p>
+      <p>Vercel's AI Gateway runs all four <a href="models.html">models</a>.</p>
+
+      <h2 id="cerebras">Cerebras</h2>
+      <p>Make a key in the Cerebras cloud console. Paste it into dwim, where it is shown as dots, and press <kbd>Enter</kbd>.</p>
+      <p>Cerebras runs only Inkling 2 Small, as a preview. Its free tier has room for 65536 tokens of conversation, which you tell dwim when you start it:</p>
+<pre><code><span class="p">$ </span>dwim --provider cerebras --context 65536</code></pre>
+
+      <h2 id="login">Sign in later</h2>
+      <p>If you have used dwim before, the welcome is not shown. Sign in from the shell instead:</p>
+      <ol class="steps">
+        <li>
+          <b>Type <code>/login</code></b>
+          <p>It lists the providers.</p>
+        </li>
+        <li>
+          <b>Pick the provider and press Enter</b>
+          <p>Sign in as above.</p>
+        </li>
+        <li>
+          <b>Type <code>/model</code></b>
+          <p>Pick a model, and with <kbd>←</kbd> and <kbd>→</kbd> the provider to run it at. The conversation moves there without starting over.</p>
+        </li>
+      </ol>
+      <p>To sign out, type <code>/login</code>, move to the provider, and press <kbd>d</kbd>. That removes the key dwim kept.</p>
+
+      <h2 id="environment">Use a key from the environment</h2>
+      <p>If you already have a key, set it in the environment instead of signing in. dwim uses it instead of a key kept from signing in:</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Provider</th><th>Variable</th></tr></thead>
+          <tbody>
+            <tr><td>OpenRouter</td><td><code>OPENROUTER_API_KEY</code></td></tr>
+            <tr><td>Vercel's AI Gateway</td><td><code>AI_GATEWAY_API_KEY</code></td></tr>
+            <tr><td>Cerebras</td><td><code>CEREBRAS_API_KEY</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre><code><span class="p">$ </span>export OPENROUTER_API_KEY=<i>key</i>
+<span class="p">$ </span>dwim --provider openrouter</code></pre>
+      <p>With the key set, the welcome says <q>Ready with your key to</q> the provider, and <kbd>Enter</kbd> starts without signing in.</p>
+
+      <h2 id="model">Run a larger model</h2>
+      <p>A provider can run the models that do not fit on a machine, Inkling 2 Small and Qwen4 Max. Pick one with <code>/model</code> in the shell, or name it when you start:</p>
+<pre><code><span class="p">$ </span>dwim --provider openrouter --model inkling2-small</code></pre>
+
+      <nav class="pager" aria-label="Pages before and after">
+        <a class="prev" href="local.html"><small>Previous</small><b>Run the model on your own machine</b></a>
+        <a class="next" href="server.html"><small>Next</small><b>Use your own server</b></a>
+      </nav>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#welcome">Sign in from the welcome</a></li>
+        <li><a href="#openrouter">OpenRouter</a></li>
+        <li><a href="#vercel">Vercel's AI Gateway</a></li>
+        <li><a href="#cerebras">Cerebras</a></li>
+        <li><a href="#login">Sign in later</a></li>
+        <li><a href="#environment">Use a key from the environment</a></li>
+        <li><a href="#model">Run a larger model</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

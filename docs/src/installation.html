@@ -1,0 +1,43 @@
+      <p>dwim is one program, with the agent and the inference engine in it. There are releases for macOS on Apple silicon, and for Linux on x86-64 and ARM64.</p>
+
+      <h2 id="requirements">Requirements</h2>
+      <p>To run the model on your own machine, dwim needs a GPU with enough memory for it:</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Platform</th><th>GPU</th><th>Memory</th></tr></thead>
+          <tbody>
+            <tr><td>macOS on Apple silicon</td><td>Metal</td><td>32 GiB</td></tr>
+            <tr><td>Linux on x86-64 or ARM64</td><td>NVIDIA with CUDA, or any GPU with a Vulkan 1.1 driver</td><td>24 GB of VRAM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A machine without that much memory can still run dwim, with the model at <a href="cloud.html">a cloud provider</a> or on <a href="server.html">your own server</a>. That needs no GPU.</p>
+
+      <h2 id="script">Install script</h2>
+      <p>The install script downloads the latest release for your machine and checks it against its SHA-256:</p>
+<pre><code><span class="p">$ </span>curl -fsSL https://dwim.sh/install.sh | sh</code></pre>
+      <p>It puts <code>dwim</code> in <code>~/.local/bin</code> and the manual page in <code>~/.local/share/man</code>, and needs no root. If <code>~/.local/bin</code> is not on your <code>PATH</code>, the script prints the line that adds it.</p>
+      <p>Two variables change what the script does:</p>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>DWIM_INSTALL_DIR</code></td><td>The directory for the binary, instead of <code>~/.local/bin</code>.</td></tr>
+            <tr><td><code>DWIM_VERSION</code></td><td>The release to install, such as <code>v0.6.2</code>, instead of the latest.</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre><code><span class="p">$ </span>curl -fsSL https://dwim.sh/install.sh | DWIM_INSTALL_DIR=~/bin sh</code></pre>
+
+      <h2 id="source">From source</h2>
+      <p>To install the latest development version with Cargo:</p>
+<pre><code><span class="p">$ </span>cargo install --git https://github.com/dwim-sh/dwim</code></pre>
+      <p>Or build from a checkout, which also installs the manual page:</p>
+<pre><code><span class="p">$ </span>make install                     <span class="c"># in ~/.local</span>
+<span class="p">$ </span>make install PREFIX=/usr/local   <span class="c"># system-wide, which may need sudo</span></code></pre>
+
+      <h2 id="update">Update</h2>
+      <p>Run the install script again. It replaces the binary and leaves your configuration, keys and downloaded models as they are.</p>
+
+      <h2 id="check">Check the installation</h2>
+<pre><code><span class="p">$ </span>dwim --version</code></pre>
+      <p>Installing downloads no model. The first time you run <code>dwim</code>, it asks where the model should run, and downloads one only if you choose your own machine. The <a href="./">quickstart</a> goes through that first run.</p>

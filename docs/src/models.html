@@ -1,0 +1,55 @@
+      <h2 id="models">Models</h2>
+      <p>dwim runs two families of models, Inkling 2 and Qwen4. Each has a model that runs on your machine, and a larger one that runs only at a provider.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Model</th><th><code>--model</code></th><th>Runs</th></tr></thead>
+          <tbody>
+            <tr><td>Inkling 2 Mini</td><td><code>inkling2-mini</code> or <code>medium</code>. The default.</td><td>On your machine, at OpenRouter, and at Vercel's AI Gateway</td></tr>
+            <tr><td>Inkling 2 Small</td><td><code>inkling2-small</code> or <code>large</code></td><td>At OpenRouter, Vercel's AI Gateway, and Cerebras (a preview)</td></tr>
+            <tr><td>Qwen4 35B A3B</td><td><code>qwen4-35b-a3b</code></td><td>On your machine, at OpenRouter, and at Vercel's AI Gateway</td></tr>
+            <tr><td>Qwen4 Max</td><td><code>qwen4-max</code></td><td>At OpenRouter and Vercel's AI Gateway</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Your own server runs the model it serves.</p>
+
+      <h2 id="weights">Weights</h2>
+      <p>The models that run on your machine are downloaded from Hugging Face, at a pinned revision, into the Hugging Face cache.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Model</th><th>Repository</th><th class="n">Size</th></tr></thead>
+          <tbody>
+            <tr><td>Inkling 2 Mini</td><td><code>unsloth/Inkling-2-Mini-GGUF</code></td><td class="n">18.0 GB</td></tr>
+            <tr><td>Qwen4 35B A3B</td><td><code>unsloth/Qwen4-35B-A3B-GGUF</code></td><td class="n">36.2 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="providers">Providers</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th>Provider</th><th><code>--provider</code></th><th>Key in the environment</th><th>Key kept by <code>/login</code></th></tr></thead>
+          <tbody>
+            <tr><td>Your machine</td><td><code>local</code></td><td>None</td><td>None</td></tr>
+            <tr><td>OpenRouter</td><td><code>openrouter</code></td><td><code>OPENROUTER_API_KEY</code></td><td><code>openrouter.key</code></td></tr>
+            <tr><td>Vercel's AI Gateway</td><td><code>vercel</code></td><td><code>AI_GATEWAY_API_KEY</code></td><td><code>vercel.key</code></td></tr>
+            <tr><td>Cerebras</td><td><code>cerebras</code></td><td><code>CEREBRAS_API_KEY</code></td><td><code>cerebras.key</code></td></tr>
+            <tr><td>Your server</td><td><code>endpoint</code></td><td>None</td><td><code>endpoint.key</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A key in the environment is used instead of the one kept by <code>/login</code>. The kept keys are in <code>~/.config/dwim/</code>, or <code>~/Library/Application Support/dwim/</code> on macOS, readable by you alone.</p>
+      <p>A session at a cloud provider loads no model, and has room for 131072 tokens of conversation unless <code>--context</code> says otherwise. Your own server is asked how much room it has, which <code>--context</code> cannot exceed.</p>
+
+      <h2 id="order">Where a session runs</h2>
+      <p>dwim decides where the model runs in this order:</p>
+      <ol>
+        <li>Where <code>--provider</code> says, with the model <code>--model</code> names.</li>
+        <li>Without either option, the model <code>/model</code> last picked, where it was picked, if it can still run there.</li>
+        <li>On your own server, if its address is kept.</li>
+        <li>On your machine, if it can run the model.</li>
+        <li>At OpenRouter, if there is a key to it.</li>
+        <li>At Vercel's AI Gateway, if there is a key to it.</li>
+      </ol>
+      <p>A provider disabled with <code>/provider</code> is passed over unless <code>--provider</code> names it.</p>
+      <p>The first time the shell is run, with no <code>config.json</code>, no key kept and no <code>--provider</code>, dwim does not decide: it opens on the welcome, which asks.</p>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/installation.html: edit that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation · dwim docs</title>
+  <meta name="description" content="What dwim needs to run, and the ways to install it.">
+  <link rel="icon" href="../hero.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="bar.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Docs">
+      <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Docs</a>
+        <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <details class="menu wrap">
+    <summary>Get started <span>›</span> Installation</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html" aria-current="page">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
+  <div class="docs wrap">
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html" aria-current="page">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </aside>
+
+    <main class="prose">
+      <p class="eyebrow">Get started</p>
+      <h1>Installation</h1>
+      <p class="lede">What dwim needs to run, and the ways to install it.</p>
+
+      <p>dwim is one program, with the agent and the inference engine in it. There are releases for macOS on Apple silicon, and for Linux on x86-64 and ARM64.</p>
+
+      <h2 id="requirements">Requirements</h2>
+      <p>To run the model on your own machine, dwim needs a GPU with enough memory for it:</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Platform</th><th>GPU</th><th>Memory</th></tr></thead>
+          <tbody>
+            <tr><td>macOS on Apple silicon</td><td>Metal</td><td>32 GiB</td></tr>
+            <tr><td>Linux on x86-64 or ARM64</td><td>NVIDIA with CUDA, or any GPU with a Vulkan 1.1 driver</td><td>24 GB of VRAM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A machine without that much memory can still run dwim, with the model at <a href="cloud.html">a cloud provider</a> or on <a href="server.html">your own server</a>. That needs no GPU.</p>
+
+      <h2 id="script">Install script</h2>
+      <p>The install script downloads the latest release for your machine and checks it against its SHA-256:</p>
+<pre><code><span class="p">$ </span>curl -fsSL https://dwim.sh/install.sh | sh</code></pre>
+      <p>It puts <code>dwim</code> in <code>~/.local/bin</code> and the manual page in <code>~/.local/share/man</code>, and needs no root. If <code>~/.local/bin</code> is not on your <code>PATH</code>, the script prints the line that adds it.</p>
+      <p>Two variables change what the script does:</p>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>DWIM_INSTALL_DIR</code></td><td>The directory for the binary, instead of <code>~/.local/bin</code>.</td></tr>
+            <tr><td><code>DWIM_VERSION</code></td><td>The release to install, such as <code>v0.6.2</code>, instead of the latest.</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre><code><span class="p">$ </span>curl -fsSL https://dwim.sh/install.sh | DWIM_INSTALL_DIR=~/bin sh</code></pre>
+
+      <h2 id="source">From source</h2>
+      <p>To install the latest development version with Cargo:</p>
+<pre><code><span class="p">$ </span>cargo install --git https://github.com/dwim-sh/dwim</code></pre>
+      <p>Or build from a checkout, which also installs the manual page:</p>
+<pre><code><span class="p">$ </span>make install                     <span class="c"># in ~/.local</span>
+<span class="p">$ </span>make install PREFIX=/usr/local   <span class="c"># system-wide, which may need sudo</span></code></pre>
+
+      <h2 id="update">Update</h2>
+      <p>Run the install script again. It replaces the binary and leaves your configuration, keys and downloaded models as they are.</p>
+
+      <h2 id="check">Check the installation</h2>
+<pre><code><span class="p">$ </span>dwim --version</code></pre>
+      <p>Installing downloads no model. The first time you run <code>dwim</code>, it asks where the model should run, and downloads one only if you choose your own machine. The <a href="./">quickstart</a> goes through that first run.</p>
+
+      <nav class="pager" aria-label="Pages before and after">
+        <a class="prev" href="./"><small>Previous</small><b>Quickstart</b></a>
+        <a class="next" href="local.html"><small>Next</small><b>Run the model on your own machine</b></a>
+      </nav>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#script">Install script</a></li>
+        <li><a href="#source">From source</a></li>
+        <li><a href="#update">Update</a></li>
+        <li><a href="#check">Check the installation</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

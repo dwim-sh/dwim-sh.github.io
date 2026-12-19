@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/index.html: edit that. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>dwim docs</title>
-  <meta name="description" content="How to install dwim, what it needs to run, and how to use it, with the manual.">
+  <title>Quickstart · dwim docs</title>
+  <meta name="description" content="Install dwim, start the model on your machine, and ask it a first question.">
   <link rel="icon" href="../hero.png">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="bar.css">
@@ -15,132 +16,134 @@
     <nav class="nav wrap" aria-label="Docs">
       <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
       <div class="nav-links">
-        <a href="./" aria-current="page">Guide</a>
-        <a href="manual.html">Manual</a>
+        <a href="./" aria-current="page">Docs</a>
         <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
       </div>
     </nav>
   </header>
 
+  <details class="menu wrap">
+    <summary>Get started <span>›</span> Quickstart</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./" aria-current="page">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
   <div class="docs wrap">
-    <aside class="toc" aria-label="Contents">
-      <p>Guide</p>
-      <ul>
-        <li><a href="#install">Install</a></li>
-        <li><a href="#requirements">Requirements</a></li>
-        <li><a href="#sandbox">Run it in a sandbox</a></li>
-        <li><a href="#start">Getting started</a></li>
-        <li><a href="#providers">Models and providers</a></li>
-        <li><a href="#server">The server</a></li>
-        <li><a href="#performance">Performance</a></li>
-        <li><a href="#sub-agent">As a sub-agent</a></li>
-      </ul>
-      <p>Reference</p>
-      <ul>
-        <li><a href="manual.html">Manual</a></li>
-      </ul>
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./" aria-current="page">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
     </aside>
 
     <main class="prose">
-      <h1>dwim docs</h1>
-      <p class="lede">How to install dwim, what it needs, and how to use it. The <a href="manual.html">manual</a> lists every option and command.</p>
+      <p class="eyebrow">Get started</p>
+      <h1>Quickstart</h1>
+      <p class="lede">Install dwim, start the model on your machine, and ask it a first question.</p>
 
-      <h2 id="install">Install</h2>
-      <p>The install script downloads the latest release:</p>
-<pre><code><span class="p">$ </span>curl -fsSL https://dwim.sh/install.sh | sh</code></pre>
-      <p>It puts <code>dwim</code> in <code>~/.local/bin</code>, or in <code>DWIM_INSTALL_DIR</code> if you set it, and the manual page in <code>~/.local/share/man</code>. If the directory is not on your <code>PATH</code>, the script prints the line that adds it.</p>
-      <p>To install the latest development version with Cargo:</p>
-<pre><code><span class="p">$ </span>cargo install --git https://github.com/dwim-sh/dwim</code></pre>
-      <p>Or build from a checkout, which also installs the manual page:</p>
-<pre><code><span class="p">$ </span>make install                     <span class="c"># in ~/.local</span>
-<span class="p">$ </span>make install PREFIX=/usr/local   <span class="c"># system-wide, which may need sudo</span></code></pre>
-      <p>Whichever way you install it, dwim downloads the local model (17.6 GB) the first time it runs, into your Hugging Face cache. If another tool has already downloaded it there, dwim uses that copy. To download it ahead of time, for example when provisioning a machine or a container:</p>
-<pre><code><span class="p">$ </span>dwim --download</code></pre>
-
-      <h2 id="requirements">Requirements</h2>
-      <p>To run the model locally, dwim needs a GPU with enough memory for it:</p>
-      <div class="table">
-        <table>
-          <thead><tr><th>Platform</th><th>GPU</th><th>Memory</th></tr></thead>
-          <tbody>
-            <tr><td>macOS on Apple silicon</td><td>Metal</td><td>32 GiB</td></tr>
-            <tr><td>Linux on x86-64 or ARM64</td><td>NVIDIA with CUDA, or any GPU with a Vulkan 1.1 driver</td><td>24 GB of VRAM</td></tr>
-          </tbody>
-        </table>
+      <p>In this tutorial, we will install dwim, start the model on your own machine, and ask it a question about a project. It takes a few minutes of your time, and as long as an 18 GB download takes.</p>
+      <div class="callout tip">
+        <p>We will run the model on your GPU, which needs 32 GiB of memory on a Mac, or 24 GB of VRAM on Linux. On a machine with less, follow <a href="cloud.html">Use a cloud provider</a> at the third step instead.</p>
+        <p>If you already run a model on your machines with vLLM, llama.cpp or another server, follow <a href="server.html">Use your own server</a> at the third step, and dwim uses that model with nothing to download.</p>
       </div>
-      <p>A machine without that much memory can still run dwim with the model in the cloud. That needs no GPU, only a key to one of the <a href="#providers">providers</a>.</p>
 
-      <h2 id="sandbox">Run it in a sandbox</h2>
-      <p>dwim runs shell commands without asking first. Run it somewhere a bad command can do no harm, such as a container or a virtual machine, and keep the code you ask it to work on committed or backed up.</p>
-      <p>To keep the model's commands in a container while dwim itself runs on your machine, give <code>--shell</code> a program that runs them there. dwim runs each command as <code><i>program</i> -c <i>command</i></code>.</p>
-
-      <h2 id="start">Getting started</h2>
-      <p>Run <code>dwim</code> in a project directory. It opens a shell: type what you want, and the model reads files, runs commands, and answers.</p>
+      <ol class="steps">
+        <li>
+          <b>Install dwim</b>
+          <p>Run the install script in a terminal:</p>
+<pre><code><span class="p">$ </span>curl -fsSL https://dwim.sh/install.sh | sh</code></pre>
+          <p>Check that it is there:</p>
+<pre><code><span class="p">$ </span>dwim --version
+<span class="o">dwim 0.6.2</span></code></pre>
+          <p>If the shell does not find <code>dwim</code>, add the line the script printed to your shell's profile, and open a new terminal.</p>
+        </li>
+        <li>
+          <b>Start dwim in a project</b>
+          <p>Go to a project you know, and run <code>dwim</code>:</p>
 <pre><code><span class="p">$ </span>cd ~/src/project
 <span class="p">$ </span>dwim</code></pre>
-      <p>For work of more than a step or two, the model shows a plan above the input box. A message you type while it works changes its course. A few keys are worth knowing:</p>
-      <div class="table">
-        <table>
-          <tbody>
-            <tr><td><kbd>Ctrl-O</kbd></td><td>Show the model's thinking and the files it reads, or hide them again.</td></tr>
-            <tr><td><kbd>Esc</kbd> or <kbd>Ctrl-C</kbd></td><td>Interrupt the agent while it works.</td></tr>
-            <tr><td><kbd>Ctrl-D</kbd></td><td>Exit, on an empty line.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>To ask one thing and exit, give the prompt on the command line. The reply goes to standard output, and everything else goes to standard error, so you can redirect the reply to a file:</p>
-<pre><code><span class="p">$ </span>dwim "Explain the locking here." &gt; locking.md</code></pre>
-      <p>If the project has an <code>AGENTS.md</code>, dwim gives it to the model as the project's instructions. <code>/help</code> in the shell lists the commands, and the <a href="manual.html#INTERACTIVE_SHELL">manual</a> describes each one.</p>
+          <p>The first time, dwim opens on a welcome that asks where the model should run:</p>
+          <figure class="shot">
+            <img src="welcome.png" width="1800" height="1200" alt="The dwim welcome: the robot, and under it three choices on a line, This machine, Cloud and Your server. This machine is selected, and says: Use the Inkling 2 Mini model running locally on this machine, for private and offline coding. Requires an 18 GB download.">
+          </figure>
+        </li>
+        <li>
+          <b>Download the model</b>
+          <p><b>This machine</b> is selected already. Press <kbd>Enter</kbd>.</p>
+          <p>A bar shows how far the download is and how long is left. When it is done, dwim loads the model, and the welcome gives way to the shell: an input box that says <q>Ask anything</q>, with the project's directory under it.</p>
+        </li>
+        <li>
+          <b>Ask a question</b>
+          <p>Type a question about the project and press <kbd>Enter</kbd>:</p>
+<pre><code>Explain this codebase to me in one sentence.</code></pre>
+          <p>The line above the input box says what the model is doing. Notice that it reads files and runs commands on its own before it answers. Press <kbd>Ctrl-O</kbd> to see each of them, and again to fold them away.</p>
+        </li>
+        <li>
+          <b>Ask for a change</b>
+          <p>Now ask for something small that changes a file, such as:</p>
+<pre><code>Add a comment at the top of the README that says who maintains it.</code></pre>
+          <p>When the reply ends, press <kbd>Ctrl-D</kbd> on an empty line to exit, and look at what changed:</p>
+<pre><code><span class="p">$ </span>git diff</code></pre>
+        </li>
+      </ol>
 
-      <h2 id="providers">Models and providers</h2>
-      <p>dwim runs Inkling 2 Mini on your machine by default, and can run it, or the larger Inkling 2 Small, in the cloud instead.</p>
-      <div class="table">
-        <table>
-          <thead><tr><th>Model</th><th>Runs</th></tr></thead>
-          <tbody>
-            <tr><td>Inkling 2 Mini (<code>--model inkling2-mini</code>, the default)</td><td>Locally, at OpenRouter, or at Vercel's AI Gateway</td></tr>
-            <tr><td>Inkling 2 Small (<code>--model inkling2-small</code>, or <code>large</code>)</td><td>At OpenRouter or Vercel's AI Gateway only: it needs more memory than a machine has</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>To use a provider, sign in with <code>/login</code> in the shell, or set its key in the environment:</p>
-      <div class="table">
-        <table>
-          <thead><tr><th>Provider</th><th><code>--provider</code></th><th>Key</th></tr></thead>
-          <tbody>
-            <tr><td>OpenRouter</td><td><code>openrouter</code></td><td><code>OPENROUTER_API_KEY</code></td></tr>
-            <tr><td>Vercel's AI Gateway</td><td><code>vercel</code></td><td><code>AI_GATEWAY_API_KEY</code></td></tr>
-            <tr><td>Cerebras</td><td><code>cerebras</code></td><td><code>CEREBRAS_API_KEY</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><code>/model</code> picks the model and where it runs, and the conversation moves there without starting over. <code>/provider</code> turns providers off and on, and dwim remembers the choice.</p>
-      <div class="note">
-        <p>With the model in the cloud, what the agent reads of your project leaves your machine, and the provider charges for each request.</p>
+      <p>You have installed dwim, downloaded a model, and had it read and change a project. The next time you run <code>dwim</code>, it starts on the same model without asking.</p>
+      <div class="callout warning">
+        <p>dwim runs shell commands without asking first. Run it somewhere a bad command can do no harm, such as a container or a virtual machine, and keep the code you ask it to work on committed or backed up.</p>
       </div>
 
-      <h2 id="server">The server</h2>
-      <p>The model runs in a server that the first session starts, so later sessions start at once instead of loading the model again. Run <code>dwim</code> in another terminal and it connects to the same server.</p>
-      <p>The server has room for two sessions by default, each with its own context. <code>--sessions</code> sets how many, and more sessions leave each one less context. <code>/server</code> in the shell shows the server, and stops or restarts it. A server exits after ten minutes without a session.</p>
-
-      <h2 id="performance">Performance</h2>
-      <p>How fast Inkling 2 Mini, at four bits, reads a prompt (prefill) and writes its reply (decode), on the prompt "Summarize this repository in one paragraph":</p>
-      <div class="table">
-        <table>
-          <thead><tr><th>Machine</th><th class="n">Prefill</th><th class="n">Decode</th></tr></thead>
-          <tbody>
-            <tr><td>NVIDIA DGX Spark</td><td class="n">2090 tok/s</td><td class="n">38 tok/s</td></tr>
-            <tr><td>MacBook Pro, Apple M5</td><td class="n">240 tok/s</td><td class="n">20 tok/s</td></tr>
-          </tbody>
-        </table>
+      <h2 id="next">Where to go next</h2>
+      <div class="cards">
+        <a class="card" href="local.html"><b>Run the model on your own machine</b><span>Download the weights ahead of time, or from Hugging Face.</span></a>
+        <a class="card" href="cloud.html"><b>Use a cloud provider</b><span>Run a larger model with nothing to download.</span></a>
+        <a class="card" href="server.html"><b>Use your own server</b><span>Point dwim at a vLLM or llama.cpp server.</span></a>
+        <a class="card" href="headless.html"><b>Run dwim in headless mode</b><span>Give it a prompt from a script or CI.</span></a>
       </div>
-      <p><code>dwim --bench</code> measures both on your machine at several depths of context.</p>
 
-      <h2 id="sub-agent">Using dwim as a sub-agent</h2>
-      <p>Your main agent can plan a change and have dwim write the code. The <a href="https://github.com/dwim-sh/skills">dwim skills</a> teach an agent such as Claude Code or Codex to delegate to it:</p>
-<pre><code><span class="p">$ </span>npx skills add dwim-sh/skills</code></pre>
-      <p>Then ask the agent for the change "with dwim". <code>/dwim plan</code> writes a plan, one task file per commit, under <code>.dwim/plans/</code>, for you to read and edit. <code>/dwim do</code> hands each task to dwim, reviews the change, and commits it. The main agent spends its tokens on the decisions and the review, and dwim spends your own GPU's time on the code.</p>
+      <nav class="pager" aria-label="Pages before and after">
+        <span></span>
+        <a class="next" href="installation.html"><small>Next</small><b>Installation</b></a>
+      </nav>
     </main>
+
   </div>
 </body>
 </html>

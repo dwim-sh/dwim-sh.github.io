@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/local.html: edit that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run the model on your own machine · dwim docs</title>
+  <meta name="description" content="Download the weights, from dwim or from Hugging Face, and run the model on your GPU.">
+  <link rel="icon" href="../hero.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="bar.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Docs">
+      <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Docs</a>
+        <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <details class="menu wrap">
+    <summary>Guides <span>›</span> Run the model on your own machine</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html" aria-current="page">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
+  <div class="docs wrap">
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html" aria-current="page">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </aside>
+
+    <main class="prose">
+      <p class="eyebrow">Guides</p>
+      <h1>Run the model on your own machine</h1>
+      <p class="lede">Download the weights, from dwim or from Hugging Face, and run the model on your GPU.</p>
+
+      <p>This guide shows you how to get the model's weights onto your machine and run the model on your GPU. You need no account and no key, what the agent reads of your project stays on your machine, and it works without a network once the weights are there.</p>
+      <p>The machine needs <a href="installation.html#requirements">a GPU with enough memory</a>.</p>
+
+      <h2 id="welcome">Download from the welcome</h2>
+      <p>The first time you run <code>dwim</code>, it opens on a welcome that asks where the model should run.</p>
+      <ol class="steps">
+        <li>
+          <b>Select This machine</b>
+          <p>It is selected already unless the machine cannot run the model. It says <q>Requires an 18 GB download</q>.</p>
+        </li>
+        <li>
+          <b>Press Enter</b>
+          <p>A bar shows how far the download is, and how long is left.</p>
+        </li>
+        <li>
+          <b>Wait, or go on</b>
+          <p>When the download is done, dwim loads the model and the shell opens. If you would rather not wait on the welcome, press <kbd>Esc</kbd>: the shell opens while the download goes on, and <code>/model</code> starts the model once it is there.</p>
+        </li>
+      </ol>
+      <p>If the download is interrupted, run <code>dwim</code> again. The welcome says <q>Requires the rest of its download</q>, and <kbd>Enter</kbd> resumes where it stopped.</p>
+      <p>On a Mac with less than 32 GiB of memory, <b>This machine</b> is dimmed and says why.</p>
+
+      <h2 id="download">Download ahead of time</h2>
+      <p>To have the weights in place before the first session, for example when provisioning a machine or building a container image:</p>
+<pre><code><span class="p">$ </span>dwim --download</code></pre>
+      <p>It downloads the weights if they are not there yet, prints the path of the model file, and exits. If they are there, it only prints the path. The welcome then says <q>Downloaded and ready to run</q>, and <kbd>Enter</kbd> starts at once.</p>
+
+      <h2 id="hugging-face">Download from Hugging Face</h2>
+      <p>dwim keeps the weights in the Hugging Face cache, in the layout the <code>huggingface_hub</code> library uses. A copy that another tool put there is used as it is, so you can download with <code>hf</code>, the Hugging Face command-line tool, instead of with dwim. That is useful where you already have a mirror, a token or a download policy set up for it.</p>
+      <p>dwim reads one pinned revision of the model's repository, so give <code>hf</code> that revision, and the two files dwim reads:</p>
+<pre><code><span class="p">$ </span>hf download unsloth/Inkling-2-Mini-GGUF \
+    Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file \
+    dspark-Inkling-2-Mini-Q8_0.gguf \
+    --revision ea0c79b2ecd73669e774c8519b79bfabfddbc027</code></pre>
+      <div class="table">
+        <table>
+          <thead><tr><th>File</th><th>What it is</th><th class="n">Size</th></tr></thead>
+          <tbody>
+            <tr><td><code>Inkling-2-Mini-UD-Q4_K_XL.gguf_file</code></td><td>The model, Inkling 2 Mini at four bits</td><td class="n">17.6 GB</td></tr>
+            <tr><td><code>dspark-Inkling-2-Mini-Q8_0.gguf</code></td><td>Its drafter, which lets the model write several tokens at a time</td><td class="n">0.4 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Then check that dwim finds them. This prints the path without downloading anything:</p>
+<pre><code><span class="p">$ </span>dwim --download</code></pre>
+      <div class="callout">
+        <p>The revision above is the one dwim 0.6.2 reads. Another version of dwim may read another, and then downloads its own. <code>dwim --download</code> always gets the right one.</p>
+      </div>
+
+      <h2 id="cache">Move or mirror the cache</h2>
+      <p>The weights are in <code>~/.cache/huggingface/hub/models--unsloth--Inkling-2-Mini-GGUF/</code>, on every system. These variables change where dwim looks and downloads from, as they do for Hugging Face's own tools:</p>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>HF_HUB_CACHE</code></td><td>The cache, instead of <code>~/.cache/huggingface/hub</code>. Set it to keep the weights on another disk.</td></tr>
+            <tr><td><code>HF_HOME</code></td><td>Where Hugging Face keeps its files, instead of <code>~/.cache/huggingface</code>. The cache is <code>hub</code> under it.</td></tr>
+            <tr><td><code>HF_ENDPOINT</code></td><td>The server to download from, instead of <code>https://huggingface.co</code>, such as a mirror.</td></tr>
+            <tr><td><code>HF_HUB_OFFLINE</code></td><td>If set to <code>1</code>, never download. A model that is not in the cache is an error that says so.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To free the space, remove the model's directory from the cache. dwim downloads the model again the next time it is needed.</p>
+
+      <h2 id="qwen">Run Qwen4 instead</h2>
+      <p>Qwen4 35B A3B also runs on your machine. Its weights are two files, 36.2 GB together. Name the model to download it and to start on it:</p>
+<pre><code><span class="p">$ </span>dwim --download --model qwen4-35b-a3b
+<span class="p">$ </span>dwim --model qwen4-35b-a3b</code></pre>
+      <p>In the shell, <code>/model</code> moves the session between the two, and dwim starts later sessions on the one picked last.</p>
+
+      <h2 id="sessions">Run several sessions</h2>
+      <p>The model runs in a server that the first session starts, so later sessions start at once instead of loading the model again. Run <code>dwim</code> in another terminal and it connects to the same server.</p>
+      <p>The server has room for two sessions by default, each with its own context. <code>--sessions</code> sets how many, and more sessions leave each one less context. <code>/server</code> in the shell shows the server, and stops or restarts it. A server exits after ten minutes without a session.</p>
+
+      <h2 id="device">Pick the GPU API</h2>
+      <p>dwim opens the GPU through whichever API works, CUDA before Vulkan on Linux, and Metal on a Mac. To name one, or to run on the CPU:</p>
+<pre><code><span class="p">$ </span>dwim --device vulkan    <span class="c"># or cuda, metal, cpu</span></code></pre>
+      <p><a href="performance.html">Performance</a> has how fast the model runs, and how to measure it on your machine.</p>
+
+      <nav class="pager" aria-label="Pages before and after">
+        <a class="prev" href="installation.html"><small>Previous</small><b>Installation</b></a>
+        <a class="next" href="cloud.html"><small>Next</small><b>Use a cloud provider</b></a>
+      </nav>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#welcome">Download from the welcome</a></li>
+        <li><a href="#download">Download ahead of time</a></li>
+        <li><a href="#hugging-face">Download from Hugging Face</a></li>
+        <li><a href="#cache">Move or mirror the cache</a></li>
+        <li><a href="#qwen">Run Qwen4 instead</a></li>
+        <li><a href="#sessions">Run several sessions</a></li>
+        <li><a href="#device">Pick the GPU API</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

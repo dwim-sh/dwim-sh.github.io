@@ -1,0 +1,62 @@
+      <p>The shell fills the terminal, with the conversation above an input box. Anything you type is sent to the agent, except a line that starts with a slash, which is a command, and a line that starts with a bang, which is a shell command.</p>
+
+      <h2 id="commands">Commands</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>/model</code></td><td>Open a picker of the models and the providers that run them. <kbd>↑</kbd> and <kbd>↓</kbd> move over the models, <kbd>←</kbd> and <kbd>→</kbd> change the provider, <kbd>Enter</kbd> picks. The conversation moves there, and later sessions start there.</td></tr>
+            <tr><td><code>/provider</code></td><td>Open a list of the providers, to disable one or enable it again with <kbd>Space</kbd> or <kbd>Enter</kbd>. A disabled provider is not shown in <code>/model</code>.</td></tr>
+            <tr><td><code>/login</code></td><td>Open a picker of the providers to sign in to. <kbd>Enter</kbd> signs in, and <kbd>d</kbd> signs out.</td></tr>
+            <tr><td><code>/server</code></td><td>Show the server the model runs in on this machine. <code>/server stop</code>, <code>start</code> and <code>restart</code> do that to it.</td></tr>
+            <tr><td><code>/details</code></td><td>Expand or fold the work: its steps, calls and results. <code>/steps</code> is an alias.</td></tr>
+            <tr><td><code>/verbose</code></td><td>Show or hide the model's thinking.</td></tr>
+            <tr><td><code>/auto on</code>, <code>off</code></td><td>Turn auto mode on or off, in which the model goes on by itself until it is done. Alone, show which it is.</td></tr>
+            <tr><td><code>/thinking-budget <i>tokens</i></code></td><td>Set the most tokens the model may think before it is made to act, with 0 for no limit. Alone, show it.</td></tr>
+            <tr><td><code>/compact</code></td><td>Compact the conversation now, as happens on its own when it nears the end of the context.</td></tr>
+            <tr><td><code>/stats</code></td><td>Show where the session's time has gone.</td></tr>
+            <tr><td><code>/transcript</code></td><td>Show where the session's transcript is.</td></tr>
+            <tr><td><code>/help</code></td><td>List the commands and the keys.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="keys">Keys</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><kbd>Enter</kbd></td><td>Send the message. Sent while the model works, it changes the model's course.</td></tr>
+            <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Recall an earlier message, or select a row with details open.</td></tr>
+            <tr><td><kbd>Ctrl-O</kbd></td><td>Expand or fold the work.</td></tr>
+            <tr><td><kbd>Ctrl-T</kbd></td><td>Open the output of the current command.</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Close open details, then interrupt the agent.</td></tr>
+            <tr><td><kbd>Ctrl-C</kbd></td><td>Interrupt the agent, or stop the <code>!</code> command started last. On a line with text, clear it. On an empty line, exit.</td></tr>
+            <tr><td><kbd>Ctrl-D</kbd></td><td>Exit, on an empty line.</td></tr>
+            <tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>Scroll the conversation, as the mouse wheel does.</td></tr>
+            <tr><td><kbd>Ctrl-Home</kbd> <kbd>Ctrl-End</kbd></td><td>Go to the start of the conversation, or back to the latest output.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Dragging with the mouse selects text and copies it to the clipboard. Hold <kbd>Shift</kbd> while dragging to use the terminal's own selection.</p>
+
+      <h2 id="bang">Shell commands</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>! <i>command</i></code></td><td>Run <i>command</i> in the directory the agent works in, without the agent. It is not sent to the model, which keeps working while it runs.</td></tr>
+            <tr><td><code>!</code></td><td>At an empty prompt, switch to shell mode, where every line is a shell command. <code>!</code> again switches back.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="welcome">The welcome</h2>
+      <p>The first time dwim is run, with no <code>config.json</code>, no key kept and no <code>--provider</code>, the shell opens on a welcome that asks where the model should run.</p>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move between This machine, Cloud and Your server.</td></tr>
+            <tr><td><kbd>↓</kbd></td><td>On Cloud, list the providers. <kbd>↑</kbd> and <kbd>↓</kbd> then move over them, <kbd>Enter</kbd> selects one, and <kbd>Esc</kbd> closes the list.</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>Start there, after downloading the model, signing in, or taking the server's address, whichever the place requires.</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Leave the choice to <code>/model</code> and <code>/login</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/server.html: edit that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use your own server · dwim docs</title>
+  <meta name="description" content="Run the model on a vLLM or llama.cpp server of your own.">
+  <link rel="icon" href="../hero.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="bar.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Docs">
+      <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Docs</a>
+        <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <details class="menu wrap">
+    <summary>Guides <span>›</span> Use your own server</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html" aria-current="page">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
+  <div class="docs wrap">
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html" aria-current="page">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </aside>
+
+    <main class="prose">
+      <p class="eyebrow">Guides</p>
+      <h1>Use your own server</h1>
+      <p class="lede">Run the model on a vLLM or llama.cpp server of your own.</p>
+
+      <p>This guide shows you how to run the model on a server that you run yourself, on this machine or on another one, such as a workstation with a larger GPU.</p>
+      <p>The server must run Inkling 2 or Qwen4, and serve an OpenAI-compatible chat completions API, as vLLM and llama.cpp do.</p>
+
+      <h2 id="start">Start the server</h2>
+      <p>Start the server as its own documentation says, and note the address it listens on, such as <code>http://localhost:8080</code>.</p>
+      <p>A vLLM server can read the model's tool calls itself. For that, start it with all three of these options:</p>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>--enable-auto-tool-choice</code></td><td>Lets the server make tool calls.</td></tr>
+            <tr><td><code>--tool-call-parser</code></td><td>The parser of tool calls for the model.</td></tr>
+            <tr><td><code>--reasoning-parser</code></td><td>The parser of thinking for the model.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Without them, dwim reads the tool calls, which works as well.</p>
+      <div class="callout warning">
+        <p>A vLLM server given a tool call parser without a reasoning parser may make a call the model only thought of. dwim warns of it when it connects.</p>
+      </div>
+
+      <h2 id="welcome">Connect from the welcome</h2>
+      <p>The first time you run <code>dwim</code>, it opens on a welcome that asks where the model should run.</p>
+      <figure class="shot">
+        <img src="welcome-server.png" width="1800" height="1200" alt="The welcome with Your server selected. It says: Use a model on your own server, such as vLLM or llama.cpp. It must serve an OpenAI-compatible chat completions API. Requires its address, such as http://localhost:8080.">
+      </figure>
+      <ol class="steps">
+        <li>
+          <b>Select Your server</b>
+          <p>Press <kbd>→</kbd> twice, then <kbd>Enter</kbd>.</p>
+        </li>
+        <li>
+          <b>Give the address</b>
+          <p>Type the address over <code>http://localhost:8080</code>, which is filled in, and press <kbd>Enter</kbd>. An address with no path, such as <code>http://192.168.1.122:8080</code>, has <code>/v1</code> added to it.</p>
+        </li>
+        <li>
+          <b>Give the key</b>
+          <p>Paste the key the server takes, or press <kbd>Enter</kbd> to go on without one.</p>
+        </li>
+      </ol>
+      <p>dwim asks the server which model it serves and how much context it has room for, and the shell opens on that model.</p>
+
+      <h2 id="login">Connect later</h2>
+      <p>If you have used dwim before, the welcome is not shown. Type <code>/login</code> in the shell, pick <b>Your server</b>, and give the address and the key as above. Then <code>/model</code> moves the conversation there.</p>
+      <p>To start a session on the server from the command line:</p>
+<pre><code><span class="p">$ </span>dwim --provider endpoint</code></pre>
+      <p>To forget the server, type <code>/login</code>, move to <b>Your server</b>, and press <kbd>d</kbd>. That removes both the address and the key.</p>
+
+      <h2 id="several">Pick a model on a server with several</h2>
+      <p>dwim runs the model the server says it serves. If the server serves several, name the one to run in <code>~/.config/dwim/config.json</code>, next to the address:</p>
+<pre><code>{ "endpoint": { "url": "http://localhost:8080", "model": "Qwen/Qwen4-35B-A3B" } }</code></pre>
+      <p>On macOS the file is in <code>~/Library/Application Support/dwim/</code>.</p>
+
+      <nav class="pager" aria-label="Pages before and after">
+        <a class="prev" href="cloud.html"><small>Previous</small><b>Use a cloud provider</b></a>
+        <a class="next" href="headless.html"><small>Next</small><b>Run dwim in headless mode</b></a>
+      </nav>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#start">Start the server</a></li>
+        <li><a href="#welcome">Connect from the welcome</a></li>
+        <li><a href="#login">Connect later</a></li>
+        <li><a href="#several">Pick a model on a server with several</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

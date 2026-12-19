@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/files.html: edit that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files and environment · dwim docs</title>
+  <meta name="description" content="The files dwim keeps, its configuration, and the environment variables it reads.">
+  <link rel="icon" href="../hero.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="bar.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Docs">
+      <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Docs</a>
+        <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <details class="menu wrap">
+    <summary>Reference <span>›</span> Files and environment</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html" aria-current="page">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
+  <div class="docs wrap">
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html" aria-current="page">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </aside>
+
+    <main class="prose">
+      <p class="eyebrow">Reference</p>
+      <h1>Files and environment</h1>
+      <p class="lede">The files dwim keeps, its configuration, and the environment variables it reads.</p>
+
+      <h2 id="files">Files</h2>
+      <p>The paths are those on Linux. On macOS, what is under <code>~/.config/dwim/</code> and <code>~/.local/state/dwim/</code> is under <code>~/Library/Application Support/dwim/</code>, and what is under <code>~/.cache/dwim/</code> is under <code>~/Library/Caches/dwim/</code>.</p>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>AGENTS.md</code></td><td>If present in the working directory, its contents are given to the agent as the project's instructions.</td></tr>
+            <tr><td><code>~/.config/dwim/config.json</code></td><td>The configuration: the model <code>/model</code> last picked and where it runs, the providers disabled with <code>/provider</code>, and the address of your own server.</td></tr>
+            <tr><td><code>~/.config/dwim/*.key</code></td><td>The key to each provider kept by <code>/login</code>: <code>openrouter.key</code>, <code>vercel.key</code>, <code>cerebras.key</code> and <code>endpoint.key</code>. Readable by you alone.</td></tr>
+            <tr><td><code>~/.cache/huggingface/hub/</code></td><td>The Hugging Face cache, where the weights of the models are kept. The same place on every system.</td></tr>
+            <tr><td><code>~/.cache/dwim/states/</code></td><td>The model's state after the system prompt, kept so that later runs do not read the prompt again.</td></tr>
+            <tr><td><code>~/.local/state/dwim/projects/</code></td><td>A transcript of each session, as JSON Lines, in a folder for each working directory. Transcripts are not removed.</td></tr>
+            <tr><td><code>~/.local/state/dwim/server.log</code></td><td>What a server that a session started reports.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="config">config.json</h2>
+<pre><code>{
+  "model": { "name": "inkling2-mini", "provider": "openrouter" },
+  "disabled_providers": ["local"],
+  "endpoint": { "url": "http://localhost:8080", "model": "Qwen/Qwen4-35B-A3B" }
+}</code></pre>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>model</code></td><td>The model last picked with <code>/model</code> and where it runs, by the names <code>--model</code> and <code>--provider</code> take.</td></tr>
+            <tr><td><code>disabled_providers</code></td><td>The providers disabled with <code>/provider</code>, by the names <code>--provider</code> takes.</td></tr>
+            <tr><td><code>endpoint</code></td><td>Where your own server is, kept by <code>/login</code>. <code>model</code> names the one to run at a server that serves several.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="environment">Environment</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>OPENROUTER_API_KEY</code></td><td>The key to OpenRouter, used instead of the one kept by <code>/login</code>.</td></tr>
+            <tr><td><code>AI_GATEWAY_API_KEY</code></td><td>The key to Vercel's AI Gateway, used instead of the one kept by <code>/login</code>.</td></tr>
+            <tr><td><code>CEREBRAS_API_KEY</code></td><td>The key to Cerebras, used instead of the one kept by <code>/login</code>.</td></tr>
+            <tr><td><code>HF_HUB_CACHE</code></td><td>Where the Hugging Face cache is, instead of <code>~/.cache/huggingface/hub</code>.</td></tr>
+            <tr><td><code>HF_HOME</code></td><td>Where Hugging Face keeps its files, instead of <code>~/.cache/huggingface</code>.</td></tr>
+            <tr><td><code>HF_HUB_OFFLINE</code></td><td>If set to 1, never download: a model that is not in the cache is an error.</td></tr>
+            <tr><td><code>HF_ENDPOINT</code></td><td>The server to download from, instead of <code>https://huggingface.co</code>.</td></tr>
+            <tr><td><code>DWIM_PYTHON</code></td><td>The Python that <code>--tools python</code> runs, instead of <code>python3</code> on the path.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="pager" aria-label="Pages before and after">
+        <a class="prev" href="shell.html"><small>Previous</small><b>Shell</b></a>
+        <a class="next" href="performance.html"><small>Next</small><b>Performance</b></a>
+      </nav>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#files">Files</a></li>
+        <li><a href="#config">config.json</a></li>
+        <li><a href="#environment">Environment</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

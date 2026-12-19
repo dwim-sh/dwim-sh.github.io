@@ -1,0 +1,21 @@
+      <p>This guide shows you how to have your main agent, such as Claude Code or Codex, plan a change and hand the writing of the code to dwim. The main agent spends its tokens on the decisions and the review, and dwim spends your own GPU's time on the code.</p>
+
+      <h2 id="install">Install the skills</h2>
+      <p>The <a href="https://github.com/dwim-sh/skills">dwim skills</a> teach an agent to delegate to dwim. Add them with:</p>
+<pre><code><span class="p">$ </span>npx skills add dwim-sh/skills</code></pre>
+
+      <h2 id="use">Delegate a change</h2>
+      <ol class="steps">
+        <li>
+          <b>Ask for a plan</b>
+          <p>In your main agent, ask for the change <q>with dwim</q>, or run <code>/dwim plan</code>. It writes a plan under <code>.dwim/plans/</code>, one task file for each commit.</p>
+        </li>
+        <li>
+          <b>Read the plan</b>
+          <p>Read the task files, and edit them where you want the work done differently.</p>
+        </li>
+        <li>
+          <b>Run it</b>
+          <p>Run <code>/dwim do</code>. The main agent hands each task to dwim, reviews the change, and commits it.</p>
+        </li>
+      </ol>

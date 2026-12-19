@@ -1,18 +1,13 @@
-# Builds the manual from a checkout of dwim, ../dwim unless DWIM says
-# where:
+# Builds the docs, and serves the site to look at:
 #
-#   make docs     docs/manual.html, the manual page as mandoc renders it,
-#                 with the docs bar and the site's styles
-#
-# docs/index.html, the guide, is written by hand.
-
-DWIM ?= ../dwim
+#   make docs     docs/*.html, the pages of the docs, from docs/src with
+#                 the bar, the sidebar and the contents of each page
+#   make serve    the site at http://localhost:8000, after building the docs
 
 docs:
-	mandoc -T html -O style=docs.css $(DWIM)/man/dwim.1 \
-	| sed -e 's|<title>DWIM(1)</title>|<title>dwim manual</title>|' \
-	      -e 's|</head>|<link rel="stylesheet" href="bar.css"/><link rel="icon" href="../hero.png"/></head>|' \
-	      -e '/<body>/r scripts/manual-header.html' \
-	> docs/manual.html
+	python3 scripts/build-docs.py
 
-.PHONY: docs
+serve: docs
+	python3 -m http.server 8000
+
+.PHONY: docs serve

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/sub-agent.html: edit that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use dwim as a sub-agent · dwim docs</title>
+  <meta name="description" content="Have your main agent plan a change and dwim write the code.">
+  <link rel="icon" href="../hero.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="bar.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Docs">
+      <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Docs</a>
+        <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <details class="menu wrap">
+    <summary>Guides <span>›</span> Use dwim as a sub-agent</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html" aria-current="page">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
+  <div class="docs wrap">
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html" aria-current="page">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+    </aside>
+
+    <main class="prose">
+      <p class="eyebrow">Guides</p>
+      <h1>Use dwim as a sub-agent</h1>
+      <p class="lede">Have your main agent plan a change and dwim write the code.</p>
+
+      <p>This guide shows you how to have your main agent, such as Claude Code or Codex, plan a change and hand the writing of the code to dwim. The main agent spends its tokens on the decisions and the review, and dwim spends your own GPU's time on the code.</p>
+
+      <h2 id="install">Install the skills</h2>
+      <p>The <a href="https://github.com/dwim-sh/skills">dwim skills</a> teach an agent to delegate to dwim. Add them with:</p>
+<pre><code><span class="p">$ </span>npx skills add dwim-sh/skills</code></pre>
+
+      <h2 id="use">Delegate a change</h2>
+      <ol class="steps">
+        <li>
+          <b>Ask for a plan</b>
+          <p>In your main agent, ask for the change <q>with dwim</q>, or run <code>/dwim plan</code>. It writes a plan under <code>.dwim/plans/</code>, one task file for each commit.</p>
+        </li>
+        <li>
+          <b>Read the plan</b>
+          <p>Read the task files, and edit them where you want the work done differently.</p>
+        </li>
+        <li>
+          <b>Run it</b>
+          <p>Run <code>/dwim do</code>. The main agent hands each task to dwim, reviews the change, and commits it.</p>
+        </li>
+      </ol>
+
+      <nav class="pager" aria-label="Pages before and after">
+        <a class="prev" href="headless.html"><small>Previous</small><b>Run dwim in headless mode</b></a>
+        <a class="next" href="models.html"><small>Next</small><b>Models and providers</b></a>
+      </nav>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#install">Install the skills</a></li>
+        <li><a href="#use">Delegate a change</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

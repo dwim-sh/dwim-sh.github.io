@@ -1,0 +1,15 @@
+      <h2 id="measured">Measured</h2>
+      <p>How fast Inkling 2 Mini, at four bits, reads a prompt (prefill) and writes its reply (decode), on the prompt <q>Summarize this repository in one paragraph</q>:</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Machine</th><th class="n">Prefill</th><th class="n">Decode</th></tr></thead>
+          <tbody>
+            <tr><td>NVIDIA DGX Spark</td><td class="n">2090 tok/s</td><td class="n">38 tok/s</td></tr>
+            <tr><td>MacBook Pro, Apple M5</td><td class="n">240 tok/s</td><td class="n">20 tok/s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="bench">On your machine</h2>
+<pre><code><span class="p">$ </span>dwim --bench</code></pre>
+      <p>It prints a table of tokens a second at each of 1k, 8k, 32k, 64k and 128k tokens of context, as many of them as the context has room for: the rate the model reads a page of 2048 tokens, and the rate it writes 32 tokens one at a time. <code>--context</code> bounds the depths timed.</p>

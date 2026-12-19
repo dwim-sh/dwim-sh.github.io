@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Built by scripts/build-docs.py from docs/src/performance.html: edit that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance · dwim docs</title>
+  <meta name="description" content="How fast the model reads and writes on your machine.">
+  <link rel="icon" href="../hero.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="bar.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Docs">
+      <a class="brand" href="../"><img src="../hero.png" alt="">dwim <span>docs</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Docs</a>
+        <a class="gh" href="https://github.com/dwim-sh/dwim">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <details class="menu wrap">
+    <summary>Reference <span>›</span> Performance</summary>
+    <nav class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html" aria-current="page">Performance</a></li>
+        </ul>
+    </nav>
+  </details>
+
+  <div class="docs wrap">
+    <aside class="side" aria-label="Pages">
+        <p>Get started</p>
+        <ul>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+        <p>Guides</p>
+        <ul>
+          <li><a href="local.html">Run the model on your own machine</a></li>
+          <li><a href="cloud.html">Use a cloud provider</a></li>
+          <li><a href="server.html">Use your own server</a></li>
+          <li><a href="headless.html">Run dwim in headless mode</a></li>
+          <li><a href="sub-agent.html">Use dwim as a sub-agent</a></li>
+        </ul>
+        <p>Reference</p>
+        <ul>
+          <li><a href="models.html">Models and providers</a></li>
+          <li><a href="cli.html">Command line</a></li>
+          <li><a href="shell.html">Shell</a></li>
+          <li><a href="files.html">Files and environment</a></li>
+          <li><a href="performance.html" aria-current="page">Performance</a></li>
+        </ul>
+    </aside>
+
+    <main class="prose">
+      <p class="eyebrow">Reference</p>
+      <h1>Performance</h1>
+      <p class="lede">How fast the model reads and writes on your machine.</p>
+
+      <h2 id="measured">Measured</h2>
+      <p>How fast Inkling 2 Mini, at four bits, reads a prompt (prefill) and writes its reply (decode), on the prompt <q>Summarize this repository in one paragraph</q>:</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Machine</th><th class="n">Prefill</th><th class="n">Decode</th></tr></thead>
+          <tbody>
+            <tr><td>NVIDIA DGX Spark</td><td class="n">2090 tok/s</td><td class="n">38 tok/s</td></tr>
+            <tr><td>MacBook Pro, Apple M5</td><td class="n">240 tok/s</td><td class="n">20 tok/s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="bench">On your machine</h2>
+<pre><code><span class="p">$ </span>dwim --bench</code></pre>
+      <p>It prints a table of tokens a second at each of 1k, 8k, 32k, 64k and 128k tokens of context, as many of them as the context has room for: the rate the model reads a page of 2048 tokens, and the rate it writes 32 tokens one at a time. <code>--context</code> bounds the depths timed.</p>
+
+      <nav class="pager" aria-label="Pages before and after">
+        <a class="prev" href="files.html"><small>Previous</small><b>Files and environment</b></a>
+        <span></span>
+      </nav>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#measured">Measured</a></li>
+        <li><a href="#bench">On your machine</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

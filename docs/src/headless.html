@@ -1,0 +1,41 @@
+      <p>This guide shows you how to run dwim with no one at the terminal: from a script, in a container, or in CI. You give the prompt on the command line, and dwim works until it is done and exits.</p>
+      <div class="callout warning">
+        <p>dwim runs shell commands without asking first, and in headless mode no one is watching. Run it in a container or a virtual machine, on code that is committed or backed up.</p>
+      </div>
+
+      <h2 id="prompt">Give the prompt on the command line</h2>
+<pre><code><span class="p">$ </span>dwim "The tests fail. Fix them."</code></pre>
+      <p>dwim does not open the shell. It works on the prompt in the current directory, and exits when the model says it is done.</p>
+      <p>The reply goes to standard output and nothing else does. Progress, the model's thinking, the commands it runs and their output go to standard error. So you can keep the reply and still watch the work:</p>
+<pre><code><span class="p">$ </span>dwim "Explain the locking here." &gt; locking.md</code></pre>
+      <p>The exit status is 0 on success, and 1 if an error occurred.</p>
+
+      <h2 id="provider">Say where the model runs</h2>
+      <p>The welcome is never shown in headless mode, so say where the model runs with <code>--provider</code>, and which model with <code>--model</code>.</p>
+      <p>For a cloud provider, put its key in the environment:</p>
+<pre><code><span class="p">$ </span>export OPENROUTER_API_KEY=<i>key</i>
+<span class="p">$ </span>dwim --provider openrouter --model inkling2-small "The tests fail. Fix them."</code></pre>
+      <p>For the model on the machine itself:</p>
+<pre><code><span class="p">$ </span>dwim --provider local "The tests fail. Fix them."</code></pre>
+      <p><a href="models.html">Models and providers</a> lists every provider, its flag and its key. If you leave <code>--provider</code> out, dwim runs the model where <code>/model</code> last picked, and otherwise <a href="models.html#order">looks for a provider that is ready</a>.</p>
+
+      <h2 id="weights">Put the weights in the image</h2>
+      <p>With the model on the machine, download the weights when you build the image or provision the machine, not on the first run:</p>
+<pre><code><span class="p">$ </span>dwim --download</code></pre>
+      <p>Then set <code>HF_HUB_OFFLINE=1</code> for the runs, so that a missing model is an error and not an 18 GB download:</p>
+<pre><code><span class="p">$ </span>HF_HUB_OFFLINE=1 dwim --provider local "The tests fail. Fix them."</code></pre>
+      <p><a href="local.html">Run the model on your own machine</a> has the other ways to get the weights, and where they are kept.</p>
+
+      <h2 id="time">Limit the time</h2>
+      <p><code>--time-limit</code> tells the model how many seconds it has, and how much is left as the time goes by, so that it leaves a working result before the time is up. dwim does not stop itself at the limit, so stop it from outside as well:</p>
+<pre><code><span class="p">$ </span>timeout 660 dwim --time-limit 600 "The tests fail. Fix them."</code></pre>
+
+      <h2 id="container">Keep the commands in a container</h2>
+      <p>To run dwim on the host and only the model's shell commands in a container, give <code>--shell</code> a program that runs them there. dwim runs each command as <code><i>program</i> -c <i>command</i></code>, and still reads and edits files itself, on the host.</p>
+<pre><code><span class="p">$ </span>dwim --shell ./in-container.sh "The tests fail. Fix them."</code></pre>
+
+      <h2 id="record">Keep a record of the run</h2>
+      <p><code>--stats</code> prints where the time went once the reply ends: loading the model, the tokens read and written with their rates, the tools run, and what a provider charged.</p>
+      <p>dwim writes a transcript of every run as JSON Lines, under <code>~/.local/state/dwim/projects/</code>. To write it somewhere you collect it from, or to keep none:</p>
+<pre><code><span class="p">$ </span>dwim --stats --transcript run.jsonl "The tests fail. Fix them."
+<span class="p">$ </span>dwim --transcript /dev/null "The tests fail. Fix them."</code></pre>

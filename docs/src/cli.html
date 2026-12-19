@@ -1,0 +1,65 @@
+<pre><code>dwim [<i>OPTIONS</i>] [<i>PROMPT</i>]</code></pre>
+      <p>With no arguments, dwim starts a session in the shell, in the current directory. With a <i>PROMPT</i>, it answers the prompt without the shell and exits, as <a href="headless.html">headless mode</a> describes.</p>
+
+      <h2 id="model">The model</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>--model <i>model</i></code></td><td>The model to run, by one of the names in <a href="models.html#models">Models</a>. Default: <code>inkling2-mini</code>, until <code>/model</code> picks another.</td></tr>
+            <tr><td><code>--provider <i>provider</i></code></td><td>Where the model runs: <code>local</code>, <code>openrouter</code>, <code>vercel</code>, <code>cerebras</code> or <code>endpoint</code>. Without it, dwim decides <a href="models.html#order">in a fixed order</a>.</td></tr>
+            <tr><td><code>--device <i>device</i></code></td><td>The device the model runs on: <code>gpu</code> (the default), through whichever API opens it, CUDA before Vulkan; <code>cpu</code>; or the GPU through one API: <code>cuda</code>, <code>vulkan</code> or <code>metal</code>.</td></tr>
+            <tr><td><code>--context <i>tokens</i></code></td><td>The most tokens of conversation each session has room for. It cannot exceed what the model supports, and larger values reserve more memory. By default, as many as fit in the memory the device has free, and no fewer than 16384. <code>--help</code> shows the default on this machine.</td></tr>
+            <tr><td><code>--sessions <i>n</i></code></td><td>The most sessions the server has room for at once. Default: 2. More sessions leave each less context.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="thinking">Thinking and sampling</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>--reasoning-effort <i>effort</i></code></td><td>How much the model reasons before it replies: <code>xhigh</code>, <code>high</code>, <code>medium</code> or <code>low</code>.</td></tr>
+            <tr><td><code>--thinking-budget <i>tokens</i></code></td><td>The most tokens the model may think at a time before it is made to act, or 0 for no limit. Default: 2048.</td></tr>
+            <tr><td><code>--temperature <i>t</i></code></td><td>Sample at this temperature instead of the one the model file recommends. 0 always picks the likeliest token.</td></tr>
+            <tr><td><code>--speculate <i>n</i></code></td><td>Tokens the model drafts ahead and verifies in one pass. 0 decodes a token at a time. Default: 4.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="session">The session</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>--shell <i>program</i></code></td><td>Run the model's shell commands through <i>program</i> instead of <code>sh</code>, as <code><i>program</i> -c <i>command</i></code>. The model's reading and editing of files stay on this machine.</td></tr>
+            <tr><td><code>--tools <i>set</i></code></td><td>The tools the model is given: <code>separate</code> (the default), a tool each for the shell, reading, editing and the rest; or <code>python</code>, one tool that runs the model's code in a Python process kept for the session.</td></tr>
+            <tr><td><code>--time-limit <i>seconds</i></code></td><td>The time the work has. The model is told of it, and how much is left as it goes by. dwim does not stop itself at the limit.</td></tr>
+            <tr><td><code>--thinking</code></td><td>Show the model's thinking in the shell, as <code>/verbose</code> does.</td></tr>
+            <tr><td><code>--stats</code></td><td>With a prompt, print where the time went once the reply ends.</td></tr>
+            <tr><td><code>--transcript <i>file</i></code></td><td>Write the session's transcript to <i>file</i> instead of a new file under <code>~/.local/state/dwim/projects/</code>. <code>/dev/null</code> keeps none.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="instead">Instead of a session</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>--download</code></td><td>Download the model if it is not there yet, print the path of its weights, and exit.</td></tr>
+            <tr><td><code>--bench</code></td><td>Time the model at several depths of context and print a table of tokens a second. See <a href="performance.html">Performance</a>.</td></tr>
+            <tr><td><code>--serve</code></td><td>Run the server that has the model, in the foreground, until it has gone ten minutes without a session. A session starts the server itself when none is listening, so this is for running it by hand or under a service manager.</td></tr>
+            <tr><td><code>--help</code></td><td>Display usage information.</td></tr>
+            <tr><td><code>--version</code></td><td>Print the version and exit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="exit">Exit status</h2>
+      <div class="table">
+        <table>
+          <tbody>
+            <tr><td><code>0</code></td><td>Success.</td></tr>
+            <tr><td><code>1</code></td><td>An error occurred.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The man page installed with dwim, <code>man dwim</code>, describes each option in full.</p>
