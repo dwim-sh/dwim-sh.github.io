@@ -349,11 +349,32 @@
     .wire { position: relative; width: 0; height: 2.6rem; margin: 0 auto; border-left: 1px solid var(--line-2); }
     .wire.dashed { border-left-style: dashed; }
     .wire span { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); color: var(--dim); font-size: 0.78rem; white-space: nowrap; }
+    /* A wire whose label sits on it, centred, as a pill */
+    .wire.tagged { width: auto; height: auto; margin: 0; border: 0; display: flex; justify-content: center; padding: 0.8rem 0; }
+    .wire.tagged::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--line-3); }
+    .wire.tagged span { position: relative; left: auto; top: auto; transform: none; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--muted); font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 
-    /* The two models, local and cloud */
-    .models strong { display: block; margin: 0 0 0.35rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-    .models strong a { text-decoration: none; }
+    /* The two models, local and cloud: one card each */
+    .box > strong { display: block; margin: 0 0 0.35rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+    .box > strong a { text-decoration: none; }
     .models p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .models .box { border: 1px solid var(--line-2); background: var(--card); }
+    .models .box.solid {
+      border: 1px solid rgb(62 201 138 / 0.6);
+      background: linear-gradient(180deg, rgb(62 201 138 / 0.1), rgb(62 201 138 / 0.02) 55%, var(--card));
+      box-shadow: 0 0 0 1px rgb(62 201 138 / 0.22), 0 28px 64px -26px rgb(62 201 138 / 0.6);
+      padding-top: 1.3rem;
+    }
+    .models .box.solid .cap { color: var(--accent-ink); }
+    .models .cap .default { margin-left: 0.45rem; padding: 0.15rem 0.5rem; border-radius: 6px; border: 1px solid rgb(62 201 138 / 0.45); color: var(--accent-ink); font-size: 0.62rem; letter-spacing: 0.08em; vertical-align: 0.12em; background: rgb(62 201 138 / 0.12); }
+    .model-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0 0 0.75rem; }
+    .model-card { display: block; padding: 0.7rem 0.85rem; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); text-decoration: none; transition: border-color 120ms, background-color 120ms, transform 120ms; }
+    .model-card:hover { border-color: var(--line-3); background: var(--card-hover); transform: translateY(-1px); }
+    .model-card strong { display: block; margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.02em; }
+    .models .box.solid .model-card { border-color: rgb(62 201 138 / 0.4); background: linear-gradient(180deg, rgb(62 201 138 / 0.12), rgb(62 201 138 / 0.03)), var(--bg); box-shadow: 0 12px 28px -18px rgb(62 201 138 / 0.5); }
+    .models .box.solid .model-card:hover { border-color: rgb(62 201 138 / 0.65); background: linear-gradient(180deg, rgb(62 201 138 / 0.18), rgb(62 201 138 / 0.06)), var(--bg); }
+    .cap-icon { width: 1.5em; height: 1.5em; margin-right: 0.55em; vertical-align: -0.42em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 430px) { .model-cards { grid-template-columns: 1fr; } }
 
     /* Final CTA: no box, a lit hairline above a headline */
     .cta {
@@ -448,18 +469,38 @@
       <article class="chapter">
         <span class="tag">Models</span>
         <h2>Local by default. <br>Cloud on demand.</h2>
-        <p class="sub">The model runs on your GPU, and nothing leaves the machine. The cloud is opt in: pick a provider, and the conversation moves there, to the same model or a bigger one, and back.</p>
+        <p class="sub">Two families ship with dwim: Inkling 2 and Qwen4, each with a model for your machine and a larger one for the cloud. The model runs on your GPU, and nothing leaves the machine. The cloud is opt in: pick a provider, and the conversation moves there, to the same model or a bigger one, and back.</p>
         <div class="visual">
           <div class="diagram models">
             <div class="box solid">
-              <span class="cap">Your machine</span>
-              <strong><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">Inkling 2 Mini</a></strong>
+              <span class="cap">Your machine<span class="default">default</span></span>
+              <div class="model-cards">
+                <a class="model-card" href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">
+                  <strong>Inkling 2 Mini</strong>
+                </a>
+                <a class="model-card" href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">
+                  <strong>Qwen4-35B-A3B</strong>
+                </a>
+              </div>
               <p>No account. No API key. No token bill.</p>
             </div>
-            <div class="wire dashed"><span>opt in</span></div>
-            <div class="box">
-              <span class="cap">The cloud</span>
-              <strong>Inkling 2 Mini or Small</strong>
+            <div class="wire tagged"><span>opt in</span></div>
+            <div class="box cloud">
+              <span class="cap"><svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>The cloud</span>
+              <div class="model-cards">
+                <a class="model-card" href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">
+                  <strong>Inkling 2 Mini</strong>
+                </a>
+                <a class="model-card" href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">
+                  <strong>Qwen4-35B-A3B</strong>
+                </a>
+                <a class="model-card" href="https://openrouter.ai/thinkingmachines/inkling-2-small">
+                  <strong>Inkling 2 Small</strong>
+                </a>
+                <a class="model-card" href="https://openrouter.ai/qwen/qwen4-max">
+                  <strong>Qwen4 Max</strong>
+                </a>
+              </div>
               <p>Use the cloud provider of your choosing.</p>
             </div>
           </div>
@@ -483,7 +524,7 @@
       <article class="chapter">
         <span class="tag">One program</span>
         <h2>One program. <br>Nothing else to install.</h2>
-        <p class="sub">The harness and the inference engine are one Rust binary, with no Python and no separate runtime. To run the model locally, it needs a Mac with 32 GiB of memory, or a Linux GPU with 24 GB of VRAM.</p>
+        <p class="sub">The harness and the inference engine are one Rust binary, with no Python and no separate runtime. To run Inkling 2 Mini locally, it needs a Mac with 32 GiB of memory, or a Linux GPU with 24 GB of VRAM.</p>
         <div class="visual">
           <div class="diagram models">
             <div class="box solid">
@@ -553,6 +594,7 @@
       <a href="docs/">Docs</a>
       <a href="https://github.com/dwim-sh/dwim/blob/main/LICENSE.md">MIT licensed</a>
       <a href="https://huggingface.co/thinkingmachines">Model by Thinking Machines</a>
+      <a href="https://openrouter.ai/qwen/qwen4-max">Model by Qwen</a>
     </nav>
   </footer>
 
