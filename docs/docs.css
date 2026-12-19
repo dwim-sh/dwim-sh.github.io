@@ -74,6 +74,8 @@ code, pre, kbd { font-family: var(--mono); font-size: 0.88em; }
   background: var(--card); border: 1px solid var(--line-2); border-radius: 12px;
   padding: 0.95rem 1.1rem; overflow-x: auto; line-height: 1.6;
 }
+/* Words to type to the model, not a command: they wrap */
+.prose pre.say { white-space: pre-wrap; }
 .prose pre .p, .prose pre .c, .prose pre .o { color: var(--dim); }
 .prose pre .p { user-select: none; }
 .prose kbd {
@@ -86,6 +88,16 @@ code, pre, kbd { font-family: var(--mono); font-size: 0.88em; }
 .prose td:first-child, .prose th:first-child { white-space: nowrap; }
 .prose td.n, .prose th.n { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
 .table { overflow-x: auto; }
+/* On a narrow screen a table of two columns puts what it describes over
+   the description, and a table with headings scrolls sideways */
+@media (max-width: 640px) {
+  .prose table:has(thead) { min-width: 34rem; }
+  .prose table:not(:has(thead)), .prose table:not(:has(thead)) tbody,
+  .prose table:not(:has(thead)) tr, .prose table:not(:has(thead)) td { display: block; }
+  .prose table:not(:has(thead)) tr { padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
+  .prose table:not(:has(thead)) td { padding: 0; border: 0; white-space: normal; }
+  .prose table:not(:has(thead)) td:first-child { margin-bottom: 0.3rem; }
+}
 
 /* A note, a tip or a warning set off from the text */
 .callout {
@@ -107,6 +119,8 @@ code, pre, kbd { font-family: var(--mono); font-size: 0.88em; }
 .callout.tip::before {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1.2-1 2H9.500c0-.8-.4-1.500-1-2z'/%3E%3C/svg%3E");
 }
+.callout::before { grid-column: 1; grid-row: 1; }
+.callout > * { grid-column: 2; }
 .callout p { margin: 0; color: var(--fg); }
 .callout p + p { margin-top: 0.5rem; }
 
@@ -126,6 +140,13 @@ code, pre, kbd { font-family: var(--mono); font-size: 0.88em; }
 .steps > li > b:first-child { display: block; margin-bottom: 0.3rem; font-size: 1.02rem; }
 .steps > li > p { margin: 0.4rem 0; }
 .steps > li > :last-child { margin-bottom: 0; }
+/* On a narrow screen the steps take its whole width, the number before the title */
+@media (max-width: 640px) {
+  .steps > li { margin-left: 0; padding: 0 0 1.8rem; border-left: 0; }
+  .steps > li::before { position: static; float: left; margin: -0.05rem 0.6rem 0 0; }
+  .steps > li > b:first-child { margin-bottom: 0.6rem; line-height: 1.7rem; }
+  .prose pre { padding: 0.8rem 0.85rem; font-size: 0.78em; }
+}
 
 /* Cards that lead to other pages */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1.3rem 0; }
